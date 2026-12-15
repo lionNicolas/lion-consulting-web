@@ -1,0 +1,41 @@
+# Sistema de diseño
+
+## Idea
+
+El motivo gráfico es el **guilloché**: el tejido de líneas finas con el que se graban los títulos valores y el papel de seguridad. Habla de precisión y respaldo en el lenguaje del mundo financiero. En la portada rodea el escudo oficial, que no se modifica. En «Nuestro enfoque», las mismas líneas empiezan enredadas y terminan paralelas: lo que hace la firma con la información de una empresa.
+
+Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen para compartir, con `tools/generar-imagenes.ps1`.
+
+## Variables (`assets/css/base.css`)
+
+| Uso | Variable | Valor |
+| --- | --- | --- |
+| Fondo oscuro | `--negro` | `#080807` |
+| Fondo claro | `--crema` | `#f6f5f1` |
+| Acento sobre negro | `--oro` | `#c9aa52` |
+| Acento sobre claro | `--oro-tinta` | `#7c6418` (el dorado corporativo no alcanza contraste en texto sobre claro) |
+| Texto secundario | `--gris`, `--gris-sobre-negro` | `#5f5e57`, `#b3b0a5` |
+
+- **Tipografía:** Bricolage Grotesque 400 en titulares y Hanken Grotesk en textos. Escala `--t-xl`, `--t-l`, `--t-m`, `--t-s`.
+- **Espacio:** `--aire` entre secciones y `--borde` a los lados. Ambos se adaptan al ancho.
+- **Forma:** esquinas de 3 px, filetes de 1 px, sin sombras ni tarjetas.
+
+## Componentes
+
+`.boton` (`-oro` principal, `-linea` secundario), `.texto` (acción menor), `.frases` (necesidades), `.canales` (contactos), `.opciones`, `.campo` y `.marcar` (formulario), `.estado` (seguimiento del envío).
+
+## Movimiento
+
+| Elemento | Comportamiento |
+| --- | --- |
+| Grabado | Dos tejidos giran en sentidos opuestos; se detienen fuera de pantalla |
+| Luz | Sigue el cursor en equipos con mouse |
+| Titular | Los tres renglones suben una vez |
+| Secciones | `.revela` aparece al llegar; las líneas se trazan de izquierda a derecha |
+| Formulario | Cada paso entra desde el lado hacia el que se avanza |
+
+Con `prefers-reduced-motion` no hay animaciones. Sin JavaScript nada queda oculto.
+
+## Voz
+
+De usted, frases cortas, desde lo que vive la empresa. Sin urgencias, cifras sin soporte, promesas de resultado ni catálogo de servicios.
