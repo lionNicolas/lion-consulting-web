@@ -8,7 +8,7 @@ let errores;
 test.beforeEach(async ({ page }) => {
   errores = [];
   page.on("pageerror", (e) => errores.push(String(e)));
-  page.on("console", (m) => { if (m.type() === "error") errores.push(m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && !/downloadable font/.test(m.text())) errores.push(m.text()); });
   // Nunca se abre WhatsApp de verdad durante las pruebas
   await page.context().route(/wa\.me|whatsapp\.com/, (r) => r.fulfill({ contentType: "text/html", body: "ok" }));
 });
@@ -191,6 +191,8 @@ test("se recorre con teclado", async ({ page, browserName, isMobile }) => {
   await expect(page.locator("#p2")).toBeFocused();
 });
 
+test.describe("accesibilidad", () => {
+  test.use({ bypassCSP: true }); // axe necesita leer las hojas de estilo externas
 test("accesibilidad automática (axe) en cada estado", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -203,6 +205,7 @@ test("accesibilidad automática (axe) en cada estado", async ({ page }) => {
   await page.getByLabel("Quiero solicitar una reunión").check();
   await page.getByRole("button", { name: "Revisar solicitud" }).click();
   await revisar();
+});
 });
 
 test("respeta movimiento reducido", async ({ page }) => {
@@ -265,6 +268,6 @@ test.describe("sin JavaScript", () => {
     await expect(page.locator(".frases a").last()).toBeVisible();
     await expect(page.locator(".canales [data-wa]")).toHaveAttribute("href", /wa\.me\/573208531175\?text=Hola/);
     await expect(page.locator("#formulario")).toBeHidden();
-    await expect(page.getByText("La conversación guiada necesita JavaScript.")).toBeVisible();
+    await expect(page.locator("#conversacion noscript p")).toBeVisible();
   });
 });

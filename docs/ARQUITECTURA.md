@@ -26,7 +26,7 @@
 
 ## Seguridad
 
-- **Content-Security-Policy** en la página: solo scripts propios, sin conexiones a terceros desde JavaScript y sin envío de formularios.
+- **Content-Security-Policy** en la página: solo scripts propios, sin conexiones a terceros desde JavaScript (`connect-src` limitado al propio sitio) y sin envío de formularios.
 - Los textos del visitante se insertan con `value` o `textContent`, nunca con `innerHTML`, y se codifican en los enlaces.
 - Las respuestas no se guardan en el navegador, no pasan por servidores de la firma y no llegan a la analítica. Salen solo cuando el visitante envía el mensaje desde su WhatsApp o correo.
 - El repositorio es público y Pages sirve todos sus archivos, incluidos `docs/` y `tests/`. `robots.txt` pide no indexarlos, pero no los protege.

@@ -5,6 +5,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var todos = function (s, fn) { Array.prototype.forEach.call(document.querySelectorAll(s), fn); };
 
+  /* Las fuentes cargan sin frenar el primer dibujo; el respaldo de base.css ocupa el mismo espacio */
+  $("fuentes").media = "all";
+
   /* Contactos: el HTML trae enlaces válidos sin JavaScript; aquí se alinean con la configuración */
   todos("[data-wa]", function (a) { a.href = msj.enlaceWhatsApp(cfg.mensajes[a.dataset.wa] || cfg.mensajes.general); });
   todos("[data-correo]", function (a) { a.href = "mailto:" + cfg.correo; a.querySelector("b").textContent = cfg.correo; });
