@@ -13,5 +13,5 @@ for (const fix of [false, true]) test(`diag fix=${fix}`, async ({ page }) => {
   await page.getByRole("button", { name: "Continuar" }).click();
   await page.waitForTimeout(300);
   const ok = await page.locator("#e-necesidad").isVisible();
-  console.log(`DIAG fix=${fix} ok=${ok}` + (ok ? "" : " " + (await page.evaluate(() => window.__l)).join(" || ")));
+  console.log(`DIAG fix=${fix} ok=${ok}` + (ok ? "" : " [load=" + (await page.evaluate(() => Math.round(performance.getEntriesByType("navigation")[0].loadEventEnd))) + "] " + (await page.evaluate(() => window.__l)).join(" || ")));
 });
