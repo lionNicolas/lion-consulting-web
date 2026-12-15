@@ -17,6 +17,7 @@ test.afterEach(() => { expect(errores).toEqual([]); });
 const textoWa = (href) => new URL(href).searchParams.get("text");
 async function hastaPaso3(page) {
   await page.goto("/#conversacion");
+  await page.evaluate(() => document.fonts.ready); // el cambio de fuente puede mover el blanco del clic
   await page.getByLabel("Organización financiera").check();
   await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
@@ -191,13 +192,11 @@ test("se recorre con teclado", async ({ page, browserName, isMobile }) => {
   await expect(page.locator("#p2")).toBeFocused();
 });
 
-test.describe("accesibilidad", () => {
-  test.use({ bypassCSP: true }); // axe necesita leer las hojas de estilo externas
 test("accesibilidad automática (axe) en cada estado", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const revisar = async () => {
-    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
+    const r = await new AxeBuilder({ page }).options({ preload: false }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
     expect(r.violations.map((v) => v.id + ": " + v.nodes.map((n) => n.target).join(" | "))).toEqual([]);
   };
   await revisar();
@@ -205,7 +204,6 @@ test("accesibilidad automática (axe) en cada estado", async ({ page }) => {
   await page.getByLabel("Quiero solicitar una reunión").check();
   await page.getByRole("button", { name: "Revisar solicitud" }).click();
   await revisar();
-});
 });
 
 test("respeta movimiento reducido", async ({ page }) => {

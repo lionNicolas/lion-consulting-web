@@ -33,6 +33,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm install --no-save --no-audit --no-fund @lhci/cli@0.15.1
+          find .. -path "*node_modules*" -prune -o \( -name "*.html" -o -name "*.css" -o -name "*.js" -o -name "*.svg" \) -type f -exec gzip -k {} + # GitHub Pages también comprime
           npx http-server .. -p 4173 -s -g &
           sleep 3
           medir() { rm -rf .lighthouseci; npx lhci collect --config=lighthouserc.json --url="$2" ${3:-} >/dev/null; mkdir -p "$1"; cp .lighthouseci/lhr-*.json "$1"; }
