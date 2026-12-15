@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./base");
 const { AxeBuilder } = require("@axe-core/playwright");
 const fs = require("fs");
 const path = require("path");

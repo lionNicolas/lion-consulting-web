@@ -1,6 +1,6 @@
 // Estabilidad de los toques: reproduce a voluntad lo que antes fallaba de forma esporádica.
 // Causa: una fuente llegaba entre presionar y soltar, la página se corría y el clic se perdía.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./base");
 
 const FUENTES = { titulares: /fonts\.gstatic\.com\/s\/bricolage/, texto: /fonts\.gstatic\.com\/s\/hanken/, ambas: /fonts\.gstatic\.com/ };
 
