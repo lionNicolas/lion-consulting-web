@@ -28,6 +28,8 @@ npx playwright test
 | 21. Sin JavaScript | Aprobada: contenido y contactos disponibles |
 | 22. Regresiones | Aprobada: WhatsApp, autorización, copiar y editar siguen; los enlaces antiguos redirigen |
 
+Una corrida intermedia falló una prueba porque Playwright hacía clic durante el desplazamiento suave. Se corrigió en las pruebas y se comprobó con 240 repeticiones de los recorridos del formulario, todas aprobadas.
+
 ## Lighthouse (laboratorio, rango de las medianas en varias corridas)
 
 | | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS |

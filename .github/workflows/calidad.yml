@@ -16,7 +16,6 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npx playwright test sitio -g "analítica|permite volver|arma el mensaje|reunión se solicita" --repeat-each=12
       - run: npx playwright test
         env: { CAPTURAS: 1 }
       - uses: actions/upload-artifact@v4
