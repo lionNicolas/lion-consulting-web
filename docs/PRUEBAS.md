@@ -28,15 +28,15 @@ npx playwright test
 | 21. Sin JavaScript | Aprobada: contenido y contactos disponibles |
 | 22. Regresiones | Aprobada: WhatsApp, autorización, copiar y editar siguen; los enlaces antiguos redirigen |
 
-## Lighthouse (laboratorio, mediana de 3)
+## Lighthouse (laboratorio, rango de las medianas en varias corridas)
 
 | | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sitio publicado, móvil | 85 a 93 | 96 | 96 | 100 | 2,5 a 3,2 s | 0,068 |
-| Nueva versión, móvil | 100 | 100 | 100 | 100 | 1,4 s | 0,000 |
+| Sitio publicado, móvil | 85 a 98 | 96 | 96 | 100 | 1,6 a 3,2 s | 0,068 |
+| Nueva versión, móvil | 98 a 100 | 100 | 100 | 100 | 1,4 a 2,5 s | 0,000 |
 | Nueva versión, escritorio | 100 | 100 | 100 | 100 | 0,7 s | 0,028 |
 
-El sitio publicado se midió por internet y la nueva versión en un servidor local con compresión, así que **la comparación es orientativa**. Debe repetirse después de publicar. El INP solo se conoce con visitantes reales.
+El sitio publicado se midió por internet y la nueva versión en un servidor local con compresión, y los resultados cambian entre corridas, así que **no demuestran una mejora de velocidad**. Sí confirman que la nueva versión cumple los objetivos en laboratorio y mejora accesibilidad y estabilidad visual. Debe repetirse después de publicar. El INP solo se conoce con visitantes reales.
 
 ## No se pudo probar
 
