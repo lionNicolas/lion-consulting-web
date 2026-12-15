@@ -127,7 +127,7 @@
 @media (max-width:900px){.contacto>.marco{grid-template-columns:minmax(0,1fr)}}
 
 .conversacion{background:var(--negro);color:#fff;border-radius:4px;padding:clamp(24px,3.4vw,52px);min-width:0;color-scheme:dark;scroll-margin-top:16px}
-@media (max-width:620px){.conversacion{scroll-margin-top:0;margin-inline:calc(var(--borde)*-1);border-radius:0;padding-block:40px}}
+@media (max-width:620px){.contacto{padding-bottom:0}.conversacion{scroll-margin-top:0;margin-inline:calc(var(--borde)*-1);border-radius:0;padding-block:40px}}
 .avance{display:grid;gap:12px;margin-bottom:32px;font-size:.95rem;color:var(--gris-sobre-negro)}
 .avance-linea{height:1px;background:var(--linea-oscura)}
 .avance-linea i{display:block;height:100%;background:var(--oro);transform:scaleX(.25);transform-origin:left;transition:transform .7s var(--salida)}

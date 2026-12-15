@@ -73,6 +73,8 @@ test("los contactos directos salen de la configuración", async ({ page }) => {
   const wa = await page.locator(".canales [data-wa]").getAttribute("href");
   expect(wa.startsWith("https://wa.me/" + cfg.whatsapp + "?text=")).toBe(true);
   expect(textoWa(wa)).toBe(cfg.mensajes.general);
+  const html = fs.readFileSync(path.join(raiz, "index.html"), "utf8");
+  for (const x of [wa, "mailto:" + cfg.correo, ...cfg.telefonos.map((t) => "tel:" + t.numero)]) expect(html).toContain(`href="${x}"`);
   await expect(page.locator("[data-correo]")).toHaveAttribute("href", "mailto:" + cfg.correo);
   for (const [i, t] of cfg.telefonos.entries()) await expect(page.locator(`[data-tel="${i}"]`)).toHaveAttribute("href", "tel:" + t.numero);
 });
