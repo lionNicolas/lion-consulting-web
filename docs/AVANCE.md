@@ -4,22 +4,28 @@ Léase primero al retomar el proyecto.
 
 ## Estado al 15 de diciembre de 2026
 
-Rama `feature/lion-commercial-redesign`, [Pull Request 1](https://github.com/lionNicolas/lion-consulting-web/pull/1). **Sin fusionar ni publicar.** Fases 0 a 5 ejecutadas.
+Rama `feature/lion-commercial-redesign`, [Pull Request 1](https://github.com/lionNicolas/lion-consulting-web/pull/1). **Sin fusionar ni publicar.** Fases 0 a 6 ejecutadas.
 
-## Decisiones que necesita tomar la firma
+## Antes de publicar
 
-1. Aprobar y fusionar el Pull Request.
-2. Entregar la política de tratamiento de datos aprobada (se activa en `config/sitio.js`).
-3. Autorizar la casilla de datos en el formulario del Gestor, hoy ausente.
-4. Elegir si se mide el sitio y con qué herramienta.
-5. Confirmar que los datos de ejemplo del Gestor son ficticios.
+1. **Celulares:** completar el [protocolo](PROTOCOLO-CELULARES.md) en un iPhone y un Android.
+2. **Política de datos:** completar y aprobar el borrador con un abogado. Se entregó en Word a la firma y no está en este repositorio.
+3. **Publicación:** autorizar la [propuesta](DESPLIEGUE.md) para publicar solo lo necesario. Requiere una cuenta administradora.
+4. **Aprobar y fusionar** el Pull Request.
+
+## Otras decisiones
+
+- Confirmar si los datos de ejemplo retirados del Gestor eran ficticios. Siguen en el historial: ver [Diagnóstico](DIAGNOSTICO.md).
+- Confirmar que la afirmación del Gestor sobre la clave del correo («nunca llega a nuestros servidores») es exacta.
+- Elegir si se mide el sitio y con qué herramienta.
 
 ## Limitaciones conocidas
 
 - El sitio no sabe si un mensaje se envió ni si se recibió.
 - No consulta disponibilidad ni confirma reuniones.
 - Las fuentes dependen de Google Fonts. Alojarlas en `assets/fonts/` mejora la privacidad.
-- Una prueba del formulario falla de forma esporádica sin causa confirmada. Ver [Pruebas](PRUEBAS.md).
+- La constancia de autorización tiene límites como prueba. Ver [Flujo comercial](FLUJO-COMERCIAL.md).
+- Una de las tres fallas históricas del formulario no tiene causa demostrada. Ver [Pruebas](PRUEBAS.md).
 - Los contactos se repiten en `index.html` para funcionar sin JavaScript. Una prueba avisa si los enlaces visibles difieren de la configuración, pero no revisa los datos estructurados.
 
 ## Hoja de ruta
@@ -34,3 +40,4 @@ Rama `feature/lion-commercial-redesign`, [Pull Request 1](https://github.com/lio
 ## Registro
 
 - **2026-12-15.** Diagnóstico, rediseño, conversación guiada, SEO, pruebas y documentación.
+- **2026-12-15, fase 6.** Causa de los toques perdidos corregida y sin reintentos, autorización y datos sintéticos en el Gestor, constancia de autorización, edición sin pérdidas, carpeta publicable, borrador de política y protocolo de celulares.

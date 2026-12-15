@@ -11,7 +11,7 @@ Visitante → elige una necesidad o un canal → conversación → reunión → 
 1. Necesidad (obligatoria) y descripción libre.
 2. Empresa, tipo de organización y situación (todo opcional).
 3. Nombre, medio preferido, teléfono o correo, reunión opcional y autorización de datos.
-4. Mensaje editable. Se envía por WhatsApp o correo, o se copia.
+4. Mensaje editable. Se envía por WhatsApp o correo, o se copia. Si el visitante edita el texto y luego cambia sus respuestas, se conserva su versión y se le ofrece la nueva.
 
 Las seis frases de «¿Qué necesita hoy su empresa?» abren la conversación con la necesidad ya marcada.
 
@@ -22,6 +22,19 @@ Las seis frases de «¿Qué necesita hoy su empresa?» abren la conversación co
 | Solicitud preparada | El texto está listo. Nadie lo ha recibido |
 | WhatsApp o correo abierto | El visitante pulsó el botón |
 | Mensaje pendiente de envío por usted | El sitio no puede saber si lo envió, y por eso no lo afirma |
+
+## Autorización de datos
+
+El formulario y el Gestor exigen una casilla, desmarcada al inicio. El mensaje termina con una constancia: versión del texto aceptado, fecha y hora de Colombia. Al cambiar el texto de una casilla, cambie su versión en `config/sitio.js` (`autorizacion`) o en `gestor/index.html` (`AUTORIZACION_VERSION`), y conserve el texto anterior.
+
+**Límites como prueba:**
+
+- La hora sale del equipo del visitante y el mensaje puede editarse antes de enviarlo.
+- Solo existe si el visitante envía el mensaje. El sitio no guarda copia.
+- Quien escribe directo por WhatsApp, correo o teléfono no pasa por la casilla.
+
+**Recomendación:** conserve el mensaje recibido y, en la primera respuesta, pida confirmar la autorización por el mismo canal. El alcance probatorio debe validarlo un abogado.
+
 
 ## Reuniones
 

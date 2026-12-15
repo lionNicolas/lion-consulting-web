@@ -10,7 +10,8 @@ for (const [cual, patron] of Object.entries(FUENTES)) {
     let soltar;
     const permiso = new Promise((r) => { soltar = r; });
     await page.route(patron, async (r) => { await permiso; await r.continue().catch(() => {}); });
-    await page.goto("/#conversacion", { waitUntil: "domcontentloaded" });
+    // Sin ancla: con "#conversacion", WebKit puede volver al ancla y sacar el botón de la pantalla
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#formulario")).toBeVisible();
     await page.waitForTimeout(1500);
     await page.evaluate(() => document.getElementById("siguiente").scrollIntoView({ block: "center", behavior: "instant" }));
@@ -21,6 +22,7 @@ for (const [cual, patron] of Object.entries(FUENTES)) {
       window.__max = 0;
       (function medir() { window.__max = Math.max(window.__max, Math.abs(b.getBoundingClientRect().top - y0)); requestAnimationFrame(medir); })();
     });
+    await expect(page.locator("#siguiente")).toBeInViewport({ ratio: 1 });
     const caja = await page.locator("#siguiente").boundingBox();
     await page.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
     await page.mouse.down();

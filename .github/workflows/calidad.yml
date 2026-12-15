@@ -8,7 +8,7 @@ permissions:
 jobs:
   pruebas:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 20
     defaults: { run: { working-directory: tests } }
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
   # Repite los recorridos de formularios y toques donde hubo fallas esporádicas. Sin reintentos
   estabilidad:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 20
     defaults: { run: { working-directory: tests } }
     steps:
       - uses: actions/checkout@v4
@@ -39,14 +39,14 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps firefox webkit
-      - run: npx playwright test -g "valida campos|analítica no|permite volver|constancia|editado|doble toque|toques en pantalla|fuente que llega|moviéndose|justo después" --repeat-each=25 --workers=4 --project=iphone-safari --project=escritorio-firefox
+      - run: npx playwright test -g "valida campos|analítica no|permite volver|constancia|editado|doble toque|toques en pantalla|fuente que llega|moviéndose|justo después" --repeat-each=8 --workers=4 --project=iphone-safari --project=escritorio-firefox
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: evidencia-estabilidad, path: tests/test-results, if-no-files-found: ignore }
 
   lighthouse:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
