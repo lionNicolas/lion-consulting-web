@@ -65,6 +65,8 @@
   .mensaje{align-self:end;gap:24px;padding-bottom:12px}
   .pie-portada{padding-block:16px 20px}
 }
+/* Celulares de poca altura: el escudo se recoge para no tocar el titular */
+@media (max-width:820px) and (max-height:780px){.grabado{--lado:max(100vw,360px);top:112px;left:80%}}
 @media (max-width:480px){.acciones{width:100%}.acciones .boton,.enlace-wa{flex:1 1 100%;margin-left:0}}
 
 /* Nosotros */
