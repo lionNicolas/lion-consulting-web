@@ -5,10 +5,12 @@ const path = require("path");
 const raiz = path.join(__dirname, "..");
 
 let errores;
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
   errores = [];
   page.on("pageerror", (e) => errores.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error" && !/downloadable font/.test(m.text())) errores.push(m.text()); });
+  // El desplazamiento suave mueve el blanco mientras Playwright hace clic. Solo la prueba del menú lo conserva
+  if (!info.title.startsWith("el menú")) await page.addInitScript(() => addEventListener("DOMContentLoaded", () => { document.documentElement.style.scrollBehavior = "auto"; }));
   // Nunca se abre WhatsApp de verdad durante las pruebas
   await page.context().route(/wa\.me|whatsapp\.com/, (r) => r.fulfill({ contentType: "text/html", body: "ok" }));
 });
@@ -17,7 +19,6 @@ test.afterEach(() => { expect(errores).toEqual([]); });
 const textoWa = (href) => new URL(href).searchParams.get("text");
 async function hastaPaso3(page) {
   await page.goto("/#conversacion");
-  await page.evaluate(() => document.fonts.ready); // el cambio de fuente puede mover el blanco del clic
   await page.getByLabel("Organización financiera").check();
   await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
