@@ -19,6 +19,7 @@ Rama `feature/lion-commercial-redesign`, [Pull Request 1](https://github.com/lio
 - El sitio no sabe si un mensaje se envió ni si se recibió.
 - No consulta disponibilidad ni confirma reuniones.
 - Las fuentes dependen de Google Fonts. Alojarlas en `assets/fonts/` mejora la privacidad.
+- Una prueba del formulario falla de forma esporádica sin causa confirmada. Ver [Pruebas](PRUEBAS.md).
 - Los contactos se repiten en `index.html` para funcionar sin JavaScript. Una prueba avisa si los enlaces visibles difieren de la configuración, pero no revisa los datos estructurados.
 
 ## Hoja de ruta

@@ -28,7 +28,7 @@ npx playwright test
 | 21. Sin JavaScript | Aprobada: contenido y contactos disponibles |
 | 22. Regresiones | Aprobada: WhatsApp, autorización, copiar y editar siguen; los enlaces antiguos redirigen |
 
-Una corrida intermedia falló una prueba porque Playwright hacía clic durante el desplazamiento suave. Se corrigió en las pruebas y se comprobó con 240 repeticiones de los recorridos del formulario, todas aprobadas.
+**Inestabilidad conocida, sin causa confirmada.** En tres corridas completas falló una sola prueba, distinta cada vez (una en Firefox, dos en WebKit), porque un clic automatizado en el formulario no tuvo efecto. Se quitó el desplazamiento suave en esas pruebas, pero la tercera falla ocurrió después. No se reprodujo en 680 intentos del mismo clic en WebKit y Firefox ni en 240 recorridos del formulario. Cada prueba se reintenta una vez en GitHub y, si pasa al segundo intento, el reporte la marca como *flaky*. Si se vuelve frecuente, debe investigarse. En la revisión manual conviene probar el formulario en un iPhone.
 
 ## Lighthouse (laboratorio, rango de las medianas en varias corridas)
 
