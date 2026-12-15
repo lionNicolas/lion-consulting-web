@@ -1,24 +1,42 @@
-# Servidor estatico local, sin dependencias. Uso: powershell -ExecutionPolicy Bypass -File tools/servidor.ps1 [-Puerto 4173]
-param([int]$Puerto = 4173)
-$raiz = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+# Servidor local sin dependencias.
+#   powershell -ExecutionPolicy Bypass -File tools/servidor.ps1            solo este equipo
+#   powershell -ExecutionPolicy Bypass -File tools/servidor.ps1 -Red       tambien celulares en la misma red Wi-Fi
+# Con -Red, Windows puede pedir permiso de firewall: acepte solo redes privadas. Ctrl+C lo detiene.
+param([int]$Puerto = 4173, [switch]$Red, [string]$Carpeta = '')
+if (-not $Carpeta) { $Carpeta = Join-Path $PSScriptRoot '..' }
+$raiz = [IO.Path]::GetFullPath($Carpeta).TrimEnd('\')
 $tipos = @{ '.html'='text/html; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.svg'='image/svg+xml'; '.png'='image/png'; '.xml'='application/xml'; '.txt'='text/plain; charset=utf-8' }
-$s = New-Object System.Net.HttpListener
-$s.Prefixes.Add("http://localhost:$Puerto/")
+$ip = $(if ($Red) { [Net.IPAddress]::Any } else { [Net.IPAddress]::Loopback })
+$s = New-Object Net.Sockets.TcpListener $ip, $Puerto
 $s.Start()
 Write-Host "Lion Consulting en http://localhost:$Puerto/ (Ctrl+C para detener)"
-while ($s.IsListening) {
-  $c = $s.GetContext()
-  try {
-    $ruta = [Uri]::UnescapeDataString($c.Request.Url.AbsolutePath).TrimStart('/')
-    $f = [IO.Path]::GetFullPath((Join-Path $raiz $ruta))
-    if (Test-Path $f -PathType Container) { $f = Join-Path $f 'index.html' }
-    if ($f.StartsWith($raiz + '\') -and (Test-Path $f -PathType Leaf)) {
-      $b = [IO.File]::ReadAllBytes($f)
-      $t = $tipos[[IO.Path]::GetExtension($f).ToLower()]
-      $c.Response.ContentType = $(if ($t) { $t } else { 'application/octet-stream' })
-      $c.Response.Headers.Add('Cache-Control', 'no-store')
-    } else { $c.Response.StatusCode = 404; $b = [Text.Encoding]::UTF8.GetBytes('404') }
-    $c.Response.ContentLength64 = $b.Length
-    if ($c.Request.HttpMethod -ne 'HEAD') { $c.Response.OutputStream.Write($b, 0, $b.Length) }
-  } catch { } finally { try { $c.Response.Close() } catch { } }
+if ($Red) {
+  Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | ForEach-Object { Write-Host "Desde un celular en la misma red: http://$($_.IPv4Address.IPAddress):$Puerto/" }
 }
+try {
+  while ($true) {
+    if (-not $s.Pending()) { Start-Sleep -Milliseconds 15; continue }
+    $c = $s.AcceptTcpClient()
+    try {
+      $c.ReceiveTimeout = 1500; $c.SendTimeout = 5000
+      $f = $c.GetStream()
+      $lector = New-Object IO.StreamReader $f
+      $linea = $lector.ReadLine()
+      while ($lector.ReadLine()) { }
+      if (-not $linea) { continue }
+      $partes = $linea.Split(' ')
+      $ruta = [Uri]::UnescapeDataString($partes[1].Split('?')[0]).TrimStart('/')
+      $a = [IO.Path]::GetFullPath((Join-Path $raiz $ruta))
+      if (Test-Path -LiteralPath $a -PathType Container) { $a = Join-Path $a 'index.html' }
+      $oculto = $ruta -match '(^|[\\/])\.git([\\/]|$)'
+      if (-not $oculto -and $a.StartsWith($raiz + '\') -and (Test-Path -LiteralPath $a -PathType Leaf)) {
+        $b = [IO.File]::ReadAllBytes($a); $t = $tipos[[IO.Path]::GetExtension($a).ToLower()]; $e = '200 OK'
+        if (-not $t) { $t = 'application/octet-stream' }
+      } else { $b = [Text.Encoding]::UTF8.GetBytes('404'); $t = 'text/plain'; $e = '404 Not Found' }
+      $h = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 $e`r`nContent-Type: $t`r`nContent-Length: $($b.Length)`r`nCache-Control: no-store`r`nConnection: close`r`n`r`n")
+      $f.Write($h, 0, $h.Length)
+      if ($partes[0] -ne 'HEAD') { $f.Write($b, 0, $b.Length) }
+      $f.Flush()
+    } catch { } finally { $c.Close() }
+  }
+} finally { $s.Stop() }

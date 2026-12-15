@@ -5,6 +5,7 @@
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducido || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("anima");
+  addEventListener("load", function () { setTimeout(function () { document.documentElement.classList.add("suave"); }, 300); });
 
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } });

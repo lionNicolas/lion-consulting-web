@@ -20,7 +20,8 @@ exports.test = base.test.extend({
       addEventListener("DOMContentLoaded", () => {
         anotar("DOMContentLoaded");
         document.fonts.addEventListener("loadingdone", () => anotar("fuentes listas, alto=" + document.body.scrollHeight));
-        new ResizeObserver(() => anotar("alto de página=" + document.body.scrollHeight)).observe(document.body);
+        let alto = 0;
+        (function vigilar() { const h = document.body.scrollHeight; if (h !== alto) anotar("alto de página=" + (alto = h)); requestAnimationFrame(vigilar); })();
       });
     });
     await use();

@@ -40,7 +40,8 @@
 .renglon:nth-child(3)>span{animation-delay:.16s}
 @keyframes sube{from{transform:translateY(105%)}}
 .entrada{max-width:35em;font-size:clamp(1.08rem,1.4vw,1.25rem);color:#dcd9cf;text-wrap:pretty}
-.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.enlace-wa{display:inline-flex;align-items:center;justify-content:center;margin-left:8px}
 .pie-portada{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:28px;font-size:.95rem;color:var(--gris-sobre-negro)}
 .bajar{display:grid;justify-items:center;width:44px;height:56px}
 .bajar i{width:1px;height:100%;background:var(--linea-oscura);position:relative;overflow:hidden}
@@ -64,7 +65,7 @@
   .mensaje{align-self:end;gap:24px;padding-bottom:12px}
   .pie-portada{padding-block:16px 20px}
 }
-@media (max-width:480px){.acciones{width:100%}.acciones .boton{flex:1 1 100%}}
+@media (max-width:480px){.acciones{width:100%}.acciones .boton,.enlace-wa{flex:1 1 100%;margin-left:0}}
 
 /* Nosotros */
 .nosotros{background:var(--crema);padding-block:var(--aire) calc(var(--aire)*.75)}

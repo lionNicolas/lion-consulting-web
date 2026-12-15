@@ -5,23 +5,26 @@ const path = require("path");
 const raiz = path.join(__dirname, "..");
 
 let errores;
-test.beforeEach(async ({ page }, info) => {
+test.beforeEach(async ({ page }) => {
   errores = [];
   page.on("pageerror", (e) => errores.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error" && !/downloadable font/.test(m.text())) errores.push(m.text()); });
-  // El desplazamiento suave mueve el blanco mientras Playwright hace clic. Solo la prueba del menú lo conserva
-  if (!info.title.startsWith("el menú")) await page.addInitScript(() => addEventListener("DOMContentLoaded", () => { document.documentElement.style.scrollBehavior = "auto"; }));
   // Nunca se abre WhatsApp de verdad durante las pruebas
   await page.context().route(/wa\.me|whatsapp\.com/, (r) => r.fulfill({ contentType: "text/html", body: "ok" }));
 });
 test.afterEach(() => { expect(errores).toEqual([]); });
 
+// El formulario ignora toques durante 350 ms después de cambiar de paso (protección contra el doble toque)
+async function pulsar(page, nombre) {
+  await page.waitForTimeout(400);
+  await page.getByRole("button", { name: nombre }).click();
+}
 const textoWa = (href) => new URL(href).searchParams.get("text");
 async function hastaPaso3(page) {
   await page.goto("/#conversacion");
   await page.getByLabel("Organización financiera").check();
-  await page.getByRole("button", { name: "Continuar" }).click();
-  await page.getByRole("button", { name: "Continuar" }).click();
+  await pulsar(page, "Continuar");
+  await pulsar(page, "Continuar");
   await expect(page.getByRole("heading", { name: "¿Cómo podemos contactarlo?" })).toBeFocused();
 }
 async function completar(page, nombre = "Ana Muñoz") {
@@ -95,10 +98,10 @@ test("cada necesidad abre la conversación con su contexto", async ({ page }) =>
 
 test("valida campos vacíos, teléfono y correo", async ({ page }) => {
   await page.goto("/#conversacion");
-  await page.getByRole("button", { name: "Continuar" }).click();
+  await pulsar(page, "Continuar");
   await expect(page.locator("#e-necesidad")).toBeVisible();
   await hastaPaso3(page);
-  const revisar = page.getByRole("button", { name: "Revisar solicitud" });
+  const revisar = { click: () => pulsar(page, "Revisar solicitud") };
   await revisar.click();
   for (const id of ["nombre", "telefono", "autorizo"]) await expect(page.locator("#e-" + id)).toBeVisible();
   await expect(page.getByLabel("Su nombre")).toBeFocused();
@@ -117,7 +120,7 @@ test("valida campos vacíos, teléfono y correo", async ({ page }) => {
 test("arma el mensaje con caracteres especiales y no afirma recepción", async ({ page }) => {
   const nombre = `Ñandú & "O'Neil" <b>50%</b> #1 🦁`;
   await completar(page, nombre);
-  await page.getByRole("button", { name: "Revisar solicitud" }).click();
+  await pulsar(page, "Revisar solicitud");
   const texto = await page.locator("#mensaje").inputValue();
   expect(texto).toContain(nombre);
   expect(texto).toContain("Organización financiera");
@@ -132,20 +135,21 @@ test("arma el mensaje con caracteres especiales y no afirma recepción", async (
 
 test("permite volver sin perder respuestas y editar el mensaje", async ({ page }) => {
   await completar(page);
-  await page.getByRole("button", { name: "Volver" }).click();
+  await pulsar(page, "Volver");
   await page.getByLabel("Nombre de la empresa").fill("Café Andino");
-  await page.getByRole("button", { name: "Volver" }).click();
+  await pulsar(page, "Volver");
   await expect(page.getByLabel("Organización financiera")).toBeChecked();
-  for (let i = 0; i < 2; i++) await page.getByRole("button", { name: "Continuar" }).click();
+  for (let i = 0; i < 2; i++) await pulsar(page, "Continuar");
   await expect(page.getByLabel("Su nombre")).toHaveValue("Ana Muñoz");
-  await page.getByRole("button", { name: "Revisar solicitud" }).click();
+  await pulsar(page, "Revisar solicitud");
   const m = page.locator("#mensaje");
   await expect(m).toHaveValue(/Café Andino/);
   await m.fill("Mi propio texto");
   expect(textoWa(await page.locator("#enviar-wa").getAttribute("href"))).toBe("Mi propio texto");
-  await page.getByRole("button", { name: "Editar respuestas" }).click();
-  await page.getByRole("button", { name: "Revisar solicitud" }).click();
+  await pulsar(page, "Editar respuestas");
+  await pulsar(page, "Revisar solicitud");
   await expect(m).toHaveValue("Mi propio texto");
+  await expect(page.locator("#aviso-edicion")).toBeHidden();
   await m.fill("");
   await page.locator("#enviar-wa").click();
   await expect(page.locator("#e-mensaje")).toBeVisible();
@@ -158,11 +162,11 @@ test("la reunión se solicita como preferencia, sin confirmarla", async ({ page 
   if (!(await page.getByLabel("Quiero solicitar una reunión").isChecked())) await page.getByLabel("Quiero solicitar una reunión").check();
   await page.getByLabel("Presencial").check();
   await page.getByLabel("Fecha preferida").fill("2020-01-15");
-  await page.getByRole("button", { name: "Revisar solicitud" }).click();
+  await pulsar(page, "Revisar solicitud");
   await expect(page.locator("#e-fecha")).toBeVisible();
   await page.getByLabel("Fecha preferida").fill("2099-01-15");
   await page.getByLabel("Franja horaria").selectOption("en la mañana");
-  await page.getByRole("button", { name: "Revisar solicitud" }).click();
+  await pulsar(page, "Revisar solicitud");
   await expect(page.locator("#mensaje")).toHaveValue(/reunión presencial, de preferencia el .*15 de enero de 2099, en la mañana/);
 });
 
@@ -171,11 +175,11 @@ test("la analítica no recibe datos personales ni se guarda nada en el navegador
   await page.evaluate(() => { window.__ev = []; window.Lion.analitica.conectar((n, d) => window.__ev.push([n, d])); });
   await page.evaluate(() => window.Lion.analitica.registrar("x", { origen: "ana@empresa.com", nombre: "Ana" }));
   await page.locator('[data-necesidad="procesos"]').click();
-  await page.getByRole("button", { name: "Continuar" }).click();
+  await pulsar(page, "Continuar");
   await page.getByLabel("Su nombre").fill("Ana Muñoz");
   await page.getByLabel("Número telefónico").fill("3001234567");
   await page.getByLabel(/Autorizo a Lion/).check();
-  await page.getByRole("button", { name: "Revisar solicitud" }).click();
+  await pulsar(page, "Revisar solicitud");
   const ev = await page.evaluate(() => window.__ev);
   const nombres = ev.map((e) => e[0]);
   for (const n of ["pagina_vista", "formulario_inicio", "necesidad_elegida", "formulario_avance", "formulario_completo"]) expect(nombres).toContain(n);
@@ -205,7 +209,7 @@ test("accesibilidad automática (axe) en cada estado", async ({ page }) => {
   await revisar();
   await hastaPaso3(page);
   await page.getByLabel("Quiero solicitar una reunión").check();
-  await page.getByRole("button", { name: "Revisar solicitud" }).click();
+  await pulsar(page, "Revisar solicitud");
   await revisar();
 });
 
@@ -242,6 +246,7 @@ test("gestor: formulario, validación y mensaje siguen funcionando", async ({ pa
   await page.getByLabel("Nombre").fill("Ana");
   await page.getByLabel("Empresa o firma").fill("Café & Té");
   await page.getByLabel("Celular").fill("3001234567");
+  await page.getByLabel(/Autorizo a Lion/).check();
   await page.getByRole("button", { name: "Solicitar demo" }).click();
   const href = await page.locator("#wa-link").getAttribute("href");
   expect(href).toContain("https://wa.me/573208531175?text=");
@@ -257,7 +262,7 @@ test("dominio y secretos", async () => {
   expect(fs.readFileSync(path.join(raiz, "CNAME"), "utf8").trim()).toBe("lionconsulting.com.co");
   expect(fs.existsSync(path.join(raiz, ".nojekyll"))).toBe(true);
   const ver = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((f) =>
-    [".git", "node_modules", "test-results", "capturas"].includes(f.name) ? [] : f.isDirectory() ? ver(path.join(d, f.name)) : [path.join(d, f.name)]);
+    [".git", "node_modules", "_sitio", "entregables", "test-results", "capturas"].includes(f.name) ? [] : f.isDirectory() ? ver(path.join(d, f.name)) : [path.join(d, f.name)]);
   const patron = new RegExp(["AIza[\\w-]{30}", "sk-[\\w-]{20}", "gh[pousr]_\\w{30}", "AKIA[A-Z0-9]{16}", "-----BEGIN [A-Z ]*PRIVATE"].join("|"));
   for (const f of ver(raiz).filter((x) => /\.(html|js|css|json|md|yml|ps1|pl|txt|xml)$/.test(x))) expect(patron.test(fs.readFileSync(f, "utf8")), f).toBe(false);
 });
@@ -271,4 +276,10 @@ test.describe("sin JavaScript", () => {
     await expect(page.locator("#formulario")).toBeHidden();
     await expect(page.locator("#conversacion noscript p")).toBeVisible();
   });
+});
+
+test("solo se publica lo necesario", async ({ request }) => {
+  for (const r of ["docs/AVANCE.md", "tests/package.json", "tools/servidor.ps1", "README.md", ".github/workflows/calidad.yml", ".gitignore"]) {
+    expect((await request.get("/" + r)).status(), r).toBe(404);
+  }
 });

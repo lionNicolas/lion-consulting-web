@@ -19,6 +19,9 @@ window.Lion = {
       general: "Hola, estoy interesado en conocer cómo Lion Consulting puede acompañar a nuestra empresa. Me gustaría conversar con un asesor."
     },
 
+    // Constancia que viaja en el mensaje. Cambie la versión cada vez que cambie el texto de la casilla
+    autorizacion: { version: "WEB-2026-12-v1" },
+
     necesidades: [
       { id: "organizacion", texto: "Organización financiera" },
       { id: "cumplimiento", texto: "Cumplimiento empresarial" },

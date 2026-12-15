@@ -18,8 +18,8 @@
   --oro-tinta:#7c6418;
   --error:#f0a195;
 
-  --titulares:"Bricolage Grotesque","Titulares respaldo",system-ui,sans-serif;
-  --texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif;
+  --titulares:"Titulares respaldo",system-ui,sans-serif;
+  --texto:"Texto respaldo",system-ui,sans-serif;
 
   --t-xl:clamp(2.6rem,7.3vw,6.75rem);
   --t-l:clamp(2.1rem,4.7vw,4.25rem);
@@ -31,9 +31,13 @@
   --salida:cubic-bezier(.2,.9,.25,1);
   color-scheme:light;
 }
+/* fuentes.js agrega la clase cuando ambas están listas y nadie está tocando la página */
+:root.con-fuentes{--titulares:"Bricolage Grotesque","Titulares respaldo",system-ui,sans-serif;--texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif}
+@media (scripting:none){:root{--titulares:"Bricolage Grotesque","Titulares respaldo",system-ui,sans-serif;--texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+.suave{scroll-behavior:smooth} /* después de cargar: un enlace directo llega sin recorrido */
 body{margin:0;background:var(--negro);color:var(--tinta);font:400 1.0625rem/1.6 var(--texto);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -41,6 +45,7 @@ fieldset{border:0;min-width:0}
 h1,h2,h3{font-family:var(--titulares);font-weight:400;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
 h2{font-size:var(--t-l)}
 a{color:inherit}
+a,button,input,label,select{touch-action:manipulation}
 ::selection{background:var(--oro);color:var(--negro)}
 :focus-visible{outline:2px solid var(--oro);outline-offset:4px;border-radius:3px}
 .nosotros :focus-visible,.necesidades :focus-visible,.directo :focus-visible{outline-color:var(--oro-tinta)}
@@ -67,6 +72,6 @@ h3[tabindex]:focus{outline:none}
 .anima .revela.visto{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
+  .suave{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }

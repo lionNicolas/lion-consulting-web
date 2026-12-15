@@ -5,7 +5,8 @@
   var cfg = window.Lion.config, msj = window.Lion.mensajes, medir = window.Lion.analitica.registrar;
   var $ = function (id) { return document.getElementById(id); };
   var form = $("formulario"), pasos = form.querySelectorAll(".paso");
-  var actual = 1, iniciado = false, finalizado = false, generado = "";
+  var actual = 1, iniciado = false, finalizado = false, autorizadoEl = null, ultimoCambio = -1000;
+  var generado = "", alterno = ""; // texto armado con las respuestas, y el que queda disponible para intercambiar
 
   /* Opciones desde la configuración */
   cfg.necesidades.forEach(function (n) {
@@ -22,7 +23,7 @@
     return {
       necesidad: elegido("necesidad"), detalle: $("detalle").value, empresa: $("empresa").value, tipo: $("tipo").value,
       situacion: $("situacion").value, nombre: $("nombre").value, medio: elegido("medio"), telefono: $("telefono").value,
-      correo: $("correo").value, reunion: $("reunion").checked, modalidad: elegido("modalidad"), fecha: $("fecha").value, franja: $("franja").value
+      correo: $("correo").value, reunion: $("reunion").checked, modalidad: elegido("modalidad"), fecha: $("fecha").value, franja: $("franja").value, autorizadoEl: autorizadoEl
     };
   }
 
@@ -32,10 +33,20 @@
     if (c) { if (hay) c.setAttribute("aria-invalid", "true"); else c.removeAttribute("aria-invalid"); }
     return hay;
   }
+  /* Longitudes: el texto nunca se recorta en silencio; se avisa y se conserva completo */
+  function excede(id) { return msj.limpiar($(id).value).length > +$(id).dataset.max; }
+  function contar(id) {
+    var n = msj.limpiar($(id).value).length, max = +$(id).dataset.max;
+    $("c-" + id).hidden = n < max * 0.8;
+    $("c-" + id).textContent = n + " de " + max + " caracteres";
+  }
+
   function validar(paso) {
     var r = respuestas(), fallas = [];
     function revisar(id, mal, foco) { if (error(id, mal)) fallas.push(foco || $(id)); }
     if (paso === 1) revisar("necesidad", !r.necesidad, form.querySelector('input[name="necesidad"]'));
+    if (paso === 1) revisar("detalle", excede("detalle"));
+    if (paso === 2) revisar("situacion", excede("situacion"));
     if (paso === 3) {
       revisar("nombre", !msj.limpiar(r.nombre));
       revisar("telefono", r.medio !== "correo" && !msj.telefonoValido(r.telefono));
@@ -50,6 +61,7 @@
   function mostrar(n, silencioso) {
     var regresa = n < actual;
     actual = n;
+    ultimoCambio = performance.now();
     Array.prototype.forEach.call(pasos, function (p, i) { p.classList.toggle("regresa", regresa); p.hidden = i !== n - 1; });
     $("avance-texto").textContent = n < 4 ? "Paso " + n + " de 3" : "Revisión";
     $("avance-linea").style.transform = "scaleX(" + n / 4 + ")";
@@ -61,14 +73,17 @@
     if (n === 4) preparar();
     if (silencioso) return;
     $("p" + n).focus({ preventScroll: true });
-    if ($("conversacion").getBoundingClientRect().top < 0) $("conversacion").scrollIntoView();
+    if ($("conversacion").getBoundingClientRect().top < 0) $("conversacion").scrollIntoView({ behavior: "instant" });
   }
   function iniciar() { if (!iniciado) { iniciado = true; medir("formulario_inicio", {}); } }
 
-  /* Revisión. Si el visitante editó el texto y no cambió sus respuestas, se conserva su edición */
+  /* Revisión. Un texto editado nunca se pierde: si las respuestas cambian, se ofrecen ambas versiones */
   function preparar() {
-    var r = respuestas(), texto = msj.componer(r);
-    if (texto !== generado) { generado = texto; $("mensaje").value = texto; }
+    var r = respuestas(), texto = msj.componer(r), m = $("mensaje"), editado = generado && m.value !== generado;
+    if (texto !== generado) {
+      if (editado) { alterno = texto; ofrecer("Usar las nuevas respuestas"); } else m.value = texto;
+      generado = texto;
+    }
     $("enviar-wa").className = "boton " + (r.medio === "correo" ? "boton-linea" : "boton-oro");
     $("enviar-correo").className = "boton " + (r.medio === "correo" ? "boton-oro" : "boton-linea");
     $("estado").textContent = "";
@@ -79,12 +94,21 @@
     }
     if (r.reunion) medir("reunion_preparada", { modalidad: r.modalidad });
   }
+  function ofrecer(accion) { $("aviso-edicion").hidden = false; $("cambiar-texto").textContent = accion; }
+  $("cambiar-texto").addEventListener("click", function () {
+    var m = $("mensaje"), previo = m.value;
+    m.value = alterno; alterno = previo;
+    ofrecer(m.value === generado ? "Recuperar mi texto editado" : "Usar las nuevas respuestas");
+    enlaces();
+  });
   function enlaces() {
-    var t = msj.limpiar($("mensaje").value, 2400);
+    var t = msj.limpiar($("mensaje").value), valido = !!t && !excede("mensaje");
     $("enviar-wa").href = msj.enlaceWhatsApp(t);
     $("enviar-correo").href = msj.enlaceCorreo($("reunion").checked ? "Solicitud de reunión" : "Solicitud de contacto", t);
-    if (t) error("mensaje", false);
-    return t;
+    $("nota-correo").hidden = $("enviar-correo").href.length < 1900;
+    contar("mensaje");
+    if (valido) error("mensaje", false);
+    return valido;
   }
   function estado(canal, nota) {
     var e = $("estado"), ol = document.createElement("ol"), p = document.createElement("p");
@@ -116,23 +140,30 @@
   });
 
   /* Recorrido */
+  // Un doble toque no debe saltarse un paso que el visitante no alcanzó a ver
+  function reciente() { return performance.now() - ultimoCambio < 350; }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     iniciar();
-    if (actual === 4 || !validar(actual)) return;
+    if (actual === 4 || reciente() || !validar(actual)) return;
     medir("formulario_avance", { paso: actual });
     mostrar(actual + 1);
   });
-  $("atras").addEventListener("click", function () { mostrar(actual - 1); });
+  $("atras").addEventListener("click", function () { if (!reciente()) mostrar(actual - 1); });
   form.addEventListener("change", function (e) {
     iniciar();
     var t = e.target;
     if (t.name === "necesidad") error("necesidad", false);
     if (t.name === "medio") { $("campo-correo").hidden = t.value !== "correo"; $("campo-telefono").hidden = t.value === "correo"; }
     if (t.id === "reunion") $("campos-reunion").hidden = !t.checked;
-    if (t.id === "autorizo" && t.checked) error("autorizo", false);
+    if (t.id === "autorizo") { autorizadoEl = t.checked ? new Date() : null; if (t.checked) error("autorizo", false); }
   });
-  form.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid")) error(e.target.id, false); });
+  form.addEventListener("input", function (e) {
+    var id = e.target.id;
+    if (id === "mensaje") return;
+    if (e.target.dataset.max) contar(id);
+    if (e.target.getAttribute("aria-invalid") && !(e.target.dataset.max && excede(id))) error(id, false);
+  });
 
   /* Entradas desde otras secciones: cada una abre la conversación con su contexto */
   document.addEventListener("click", function (e) {

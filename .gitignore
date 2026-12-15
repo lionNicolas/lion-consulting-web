@@ -4,3 +4,7 @@ test-results/
 playwright-report/
 .lighthouseci/
 tests/capturas/
+
+# Salidas locales: sitio preparado y entregables que no van al repositorio público
+_sitio/
+entregables/

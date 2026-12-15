@@ -32,6 +32,7 @@
 {"@context":"https://schema.org","@type":"Organization","@id":"https://lionconsulting.com.co/#organizacion","name":"Lion Consulting","legalName":"Lion Consulting S.A.S.","url":"https://lionconsulting.com.co/","logo":"https://lionconsulting.com.co/assets/brand/icono-512.png","email":"info@lionconsulting.com.co","telephone":"+573208531175","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"areaServed":{"@type":"Country","name":"Colombia"},"knowsAbout":["Consultoría empresarial","Consultoría financiera","Asesoría contable","Asesoría tributaria empresarial","Auditoría externa","Revisoría fiscal"]}
 </script>
 <script src="config/sitio.js" defer></script>
+<script src="assets/js/fuentes.js" defer></script>
 <script src="assets/js/analitica.js" defer></script>
 <script src="assets/js/mensajes.js" defer></script>
 <script src="assets/js/navegacion.js" defer></script>
@@ -80,7 +81,10 @@
     <a href="#enfoque">Nuestro enfoque</a>
     <a href="#contacto">Contacto</a>
   </nav>
-  <a class="boton boton-oro" href="#contacto" data-evento="contacto_clic" data-origen="menu_movil">Hablemos de su empresa</a>
+  <div class="acciones">
+    <a class="boton boton-oro" href="#contacto" data-evento="contacto_clic" data-origen="menu_movil">Hablemos de su empresa</a>
+    <a class="boton boton-linea" href="https://wa.me/573208531175?text=Hola%2C%20estoy%20interesado%20en%20conocer%20c%C3%B3mo%20Lion%20Consulting%20puede%20acompa%C3%B1ar%20a%20nuestra%20empresa.%20Me%20gustar%C3%ADa%20conversar%20con%20un%20asesor." target="_blank" rel="noopener" data-wa="general" data-evento="whatsapp_clic" data-origen="menu_movil">Escribir por WhatsApp</a>
+  </div>
 </dialog>
 
 <main id="contenido">
@@ -98,6 +102,7 @@
         <div class="acciones">
           <a class="boton boton-oro" href="#contacto" data-evento="contacto_clic" data-origen="portada">Hablemos de su empresa</a>
           <a class="boton boton-linea" href="#enfoque">Conozca nuestro enfoque</a>
+          <a class="texto enlace-wa" href="https://wa.me/573208531175?text=Hola%2C%20estoy%20interesado%20en%20conocer%20c%C3%B3mo%20Lion%20Consulting%20puede%20acompa%C3%B1ar%20a%20nuestra%20empresa.%20Me%20gustar%C3%ADa%20conversar%20con%20un%20asesor." target="_blank" rel="noopener" data-wa="general" data-evento="whatsapp_clic" data-origen="portada">Escribir por WhatsApp</a>
         </div>
       </div>
       <div class="pie-portada">
@@ -174,7 +179,7 @@
             <h3 id="p1" tabindex="-1">¿En qué podemos ayudarle?</h3>
             <div class="opciones" role="radiogroup" aria-labelledby="p1" aria-describedby="e-necesidad" id="necesidad-opciones"></div>
             <p class="error" id="e-necesidad" hidden>Elija la opción más cercana. Si tiene dudas, marque «Todavía no estoy seguro».</p>
-            <div class="campo"><label for="detalle">Cuéntelo con sus palabras <small>Opcional</small></label><textarea id="detalle" rows="2" maxlength="600"></textarea></div>
+            <div class="campo"><label for="detalle">Cuéntelo con sus palabras <small>Opcional</small></label><textarea id="detalle" rows="2" data-max="600" aria-describedby="c-detalle e-detalle"></textarea><p class="ayuda" id="c-detalle" hidden></p><p class="error" id="e-detalle" hidden>El texto es muy largo. Resúmalo a 600 caracteres; podrá contarnos más en la conversación.</p></div>
           </section>
 
           <section class="paso" data-paso="2" aria-labelledby="p2" hidden>
@@ -184,7 +189,7 @@
               <div class="campo"><label for="empresa">Nombre de la empresa <small>Opcional</small></label><input id="empresa" autocomplete="organization" maxlength="100"></div>
               <div class="campo"><label for="tipo">Tipo de organización <small>Opcional</small></label><select id="tipo"></select></div>
             </div>
-            <div class="campo"><label for="situacion">¿Qué está pasando hoy? <small>Opcional</small></label><textarea id="situacion" rows="4" maxlength="600" aria-describedby="situacion-ayuda"></textarea><p class="ayuda" id="situacion-ayuda">Con dos o tres frases es suficiente. No incluya claves ni datos bancarios.</p></div>
+            <div class="campo"><label for="situacion">¿Qué está pasando hoy? <small>Opcional</small></label><textarea id="situacion" rows="4" data-max="600" aria-describedby="situacion-ayuda c-situacion e-situacion"></textarea><p class="ayuda" id="c-situacion" hidden></p><p class="error" id="e-situacion" hidden>El texto es muy largo. Resúmalo a 600 caracteres; podrá contarnos más en la conversación.</p><p class="ayuda" id="situacion-ayuda">Con dos o tres frases es suficiente. No incluya claves ni datos bancarios.</p></div>
           </section>
 
           <section class="paso" data-paso="3" aria-labelledby="p3" hidden>
@@ -213,19 +218,22 @@
               </div>
               <p class="ayuda">Es una preferencia. La reunión queda en firme cuando un asesor le confirme el horario.</p>
             </div>
-            <label class="marcar"><input type="checkbox" id="autorizo" aria-describedby="e-autorizo"><span>Autorizo a Lion Consulting S.A.S. a tratar mis datos personales para atender esta solicitud, conforme a la Ley 1581 de 2012. <a data-privacidad href="#" hidden>Política de tratamiento de datos</a></span></label>
+            <label class="marcar"><input type="checkbox" id="autorizo" aria-describedby="derechos e-autorizo"><span>Autorizo a Lion Consulting S.A.S. a tratar mis datos personales para atender esta solicitud, conforme a la Ley 1581 de 2012. <a data-privacidad href="#" hidden>Política de tratamiento de datos</a></span></label>
+            <p class="ayuda" id="derechos">Puede conocer, actualizar, rectificar o suprimir sus datos, y revocar esta autorización, escribiendo a info@lionconsulting.com.co.</p>
             <p class="error" id="e-autorizo" hidden>Para preparar la solicitud necesitamos su autorización. También puede llamarnos directamente.</p>
           </section>
 
           <section class="paso" data-paso="4" aria-labelledby="p4" hidden>
             <h3 id="p4" tabindex="-1">Revise su solicitud</h3>
             <p class="ayuda">Solicitud preparada. Todavía no se ha enviado nada: puede ajustar el texto antes de continuar.</p>
-            <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" rows="13" maxlength="2400" aria-describedby="e-mensaje"></textarea><p class="error" id="e-mensaje" hidden>El mensaje está vacío. Escriba algo o vuelva a sus respuestas.</p></div>
+            <p class="ayuda" id="aviso-edicion" hidden>Usted cambió sus respuestas y conservamos el texto que había editado. Revise que los datos estén al día. <button class="texto" id="cambiar-texto" type="button"></button></p>
+            <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" rows="13" data-max="2400" aria-describedby="c-mensaje e-mensaje"></textarea><p class="ayuda" id="c-mensaje" hidden></p><p class="error" id="e-mensaje" hidden>El mensaje debe tener entre 1 y 2.400 caracteres.</p></div>
             <div class="enviar">
               <a class="boton" id="enviar-wa" href="#" target="_blank" rel="noopener">Continuar en WhatsApp</a>
               <a class="boton" id="enviar-correo" href="#">Enviar por correo</a>
               <button class="texto" id="copiar" type="button">Copiar mensaje</button>
             </div>
+            <p class="ayuda" id="nota-correo" hidden>Su mensaje es largo y algunos programas de correo lo recortan. Si lo envía por correo, cópielo y verifique que llegó completo al borrador.</p>
             <div class="estado" id="estado" role="status"></div>
           </section>
 
