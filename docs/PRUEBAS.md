@@ -11,7 +11,7 @@ npx playwright test
 
 ## Resultado de la fase 6, 15 de diciembre de 2026
 
-**@@RES@@**, en Chrome y Firefox de escritorio y en perfiles emulados de Pixel 7 (Chrome), iPhone 14 e iPad Mini (WebKit, el motor de Safari). Sin reintentos. Las omitidas son el recorrido con teclado en perfiles táctiles y el recorrido táctil en los de escritorio.
+**185 aprobadas, 0 fallidas, 5 omitidas**, en Chrome y Firefox de escritorio y en perfiles emulados de Pixel 7 (Chrome), iPhone 14 e iPad Mini (WebKit, el motor de Safari). Sin reintentos. Las omitidas son el recorrido con teclado en perfiles táctiles y el recorrido táctil en los de escritorio.
 
 | Prueba obligatoria | Estado |
 | --- | --- |
@@ -38,11 +38,11 @@ npx playwright test
 
 | Causa | Evidencia antes | Corrección | Después |
 | --- | --- | --- | --- |
-| Desplazamiento suave definido en la hoja de estilos | El cambio de paso movía la página hasta 187 px y el enlace directo, hasta 4088 px. Seis fallas de formulario en 208 pruebas repetidas, en Firefox e iPhone | Se quitó de todo el sitio | 0 px. Ninguna falla de formulario en 700 pruebas repetidas |
+| Desplazamiento suave definido en la hoja de estilos | El cambio de paso movía la página hasta 187 px y el enlace directo, hasta 4088 px. Seis fallas de formulario en 200 pruebas repetidas, en Firefox e iPhone, cuando solo se había retrasado | Se quitó de todo el sitio | 1 px o menos. Ninguna falla de formulario en 891 pruebas repetidas |
 | La fuente de texto llegaba durante el toque | 30 px de movimiento y toque perdido en Chrome y Firefox de escritorio, siempre | `fuentes.js` las aplica juntas, sin dedo en pantalla y compensando la posición | 1 px o menos, toque recibido |
 | Doble toque en «Continuar» | Podía saltarse un paso | Pausa de 350 ms tras cada cambio de paso | Avanza uno solo |
 
-**Qué no está demostrado.** De las tres fallas históricas, dos coinciden con el primer mecanismo. La tercera (un clic en «Continuar» apenas abierta la página, en WebKit) ocurrió con el desplazamiento suave desactivado y no se reprodujo en 170 repeticiones. Hay una explicación probable: al abrir con `#conversacion`, WebKit puede devolver la página al ancla y deshacer el desplazamiento que hace la herramienta de pruebas. Se observó una vez en 75 repeticiones de otra prueba, con el botón fuera de la pantalla. No se puede afirmar que fuera lo mismo.
+**Qué no está demostrado.** De las tres fallas históricas, dos coinciden con el primer mecanismo. La tercera (un clic en «Continuar» apenas abierta la página, en WebKit) ocurrió con el desplazamiento suave desactivado y no se reprodujo en 170 repeticiones. Hay una explicación probable: al abrir con `#conversacion`, WebKit puede devolver la página al ancla y deshacer el desplazamiento que hace la herramienta de pruebas. Se observó dos veces en otra prueba, con el botón fuera de la pantalla; esa prueba se corrigió. No se puede afirmar que fuera lo mismo.
 
 **Cómo se vigila.** No hay reintentos. El trabajo `estabilidad` repite ocho veces estos recorridos en WebKit y Firefox en cada Pull Request. Si algo falla, quedan la traza, la captura y la secuencia de eventos, sin lo escrito por el visitante. Falta confirmarlo en equipos físicos: [protocolo](PROTOCOLO-CELULARES.md).
 
@@ -52,7 +52,7 @@ npx playwright test
 | | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS |
 | --- | --- | --- | --- | --- | --- | --- |
 | Sitio publicado, móvil | 85 a 98 | 96 | 96 | 100 | 1,6 a 3,2 s | 0,068 |
-| Nueva versión, móvil | 98 a 100 | 100 | 100 | 100 | 1,4 a 2,5 s | 0,000 |
+| Nueva versión, móvil | 94 a 100 | 100 | 100 | 100 | 1,4 a 2,5 s | 0,000 |
 | Nueva versión, escritorio | 100 | 100 | 100 | 100 | 0,7 s | 0,028 a 0,034 |
 | Gestor, nueva versión, móvil | 87 a 95 | 94 | 96 | 100 | 2,3 a 3,0 s | 0,071 |
 
