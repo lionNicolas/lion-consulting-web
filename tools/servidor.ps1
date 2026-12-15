@@ -28,7 +28,10 @@ try {
       $ruta = [Uri]::UnescapeDataString($partes[1].Split('?')[0]).TrimStart('/')
       $a = [IO.Path]::GetFullPath((Join-Path $raiz $ruta))
       if (Test-Path -LiteralPath $a -PathType Container) { $a = Join-Path $a 'index.html' }
-      $oculto = $ruta -match '(^|[\\/])\.git([\\/]|$)'
+      # Se valida la ruta ya resuelta: "assets/../docs" no debe saltarse la lista. En red solo se entrega el sitio
+      $rel = $(if ($a.StartsWith($raiz + "\")) { $a.Substring($raiz.Length + 1) } else { "" })
+      $oculto = $rel -match "^\.git(\\|$)"
+      if ($Red -and $rel -notmatch "^(index\.html|robots\.txt|sitemap\.xml|(config|assets|gestor)\\.+)$") { $oculto = $true }
       if (-not $oculto -and $a.StartsWith($raiz + '\') -and (Test-Path -LiteralPath $a -PathType Leaf)) {
         $b = [IO.File]::ReadAllBytes($a); $t = $tipos[[IO.Path]::GetExtension($a).ToLower()]; $e = '200 OK'
         if (-not $t) { $t = 'application/octet-stream' }

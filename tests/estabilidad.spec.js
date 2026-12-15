@@ -1,5 +1,6 @@
 // Estabilidad de los toques: reproduce a voluntad lo que antes fallaba de forma esporádica.
-// Causa: una fuente llegaba entre presionar y soltar, la página se corría y el clic se perdía.
+// Causas: la página se movía entre presionar y soltar, por el desplazamiento suave o por una fuente
+// que llegaba tarde. El clic caía en otro elemento. Ver docs/PRUEBAS.md.
 const { test, expect } = require("./base");
 
 const FUENTES = { titulares: /fonts\.gstatic\.com\/s\/bricolage/, texto: /fonts\.gstatic\.com\/s\/hanken/, ambas: /fonts\.gstatic\.com/ };
@@ -35,10 +36,11 @@ for (const [cual, patron] of Object.entries(FUENTES)) {
   });
 }
 
-// Posición del desplazamiento en cada cuadro durante un tiempo; devuelve cuánto se movió después del segundo cuadro
+// Cuánto se mueve el formulario a la vista, cuadro por cuadro, después del segundo cuadro. No se mide
+// scrollY: al cambiar las fuentes, fuentes.js lo ajusta justamente para que el contenido quede quieto.
 const movimientoPosterior = (page, ms) => page.evaluate((ms) => new Promise((fin) => {
-  const y = [], t0 = performance.now();
-  (function f() { y.push(scrollY); if (performance.now() - t0 < ms) requestAnimationFrame(f); else fin(Math.max(...y.slice(2)) - Math.min(...y.slice(2))); })();
+  const c = document.getElementById("conversacion"), y = [], t0 = performance.now();
+  (function f() { y.push(c.getBoundingClientRect().top); if (performance.now() - t0 < ms) requestAnimationFrame(f); else fin(Math.max(...y.slice(2)) - Math.min(...y.slice(2))); })();
 }), ms);
 
 test("cambiar de paso no deja la página moviéndose bajo el dedo", async ({ page }, info) => {
@@ -50,13 +52,30 @@ test("cambiar de paso no deja la página moviéndose bajo el dedo", async ({ pag
   await page.waitForTimeout(800);
   await page.evaluate(() => document.getElementById("siguiente").click());
   const m = await movimientoPosterior(page, 1200);
-  console.log(`ESTABILIDAD ${info.project.name}: desplazamiento tras cambiar de paso=${m.toFixed(0)} px`);
+  console.log(`ESTABILIDAD ${info.project.name}: movimiento visible tras cambiar de paso=${m.toFixed(0)} px`);
   expect(m).toBeLessThanOrEqual(1);
 });
 
 test("abrir un enlace directo al formulario no deja la página moviéndose", async ({ page }, info) => {
   await page.goto("/#conversacion");
   const m = await movimientoPosterior(page, 1500);
-  console.log(`ESTABILIDAD ${info.project.name}: desplazamiento tras abrir el enlace directo=${m.toFixed(0)} px`);
+  console.log(`ESTABILIDAD ${info.project.name}: movimiento visible tras abrir el enlace directo=${m.toFixed(0)} px`);
   expect(m).toBeLessThanOrEqual(1);
+});
+
+test("un toque justo después de un desplazamiento llega a su destino", async ({ page }, info) => {
+  await page.goto("/#conversacion");
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(300);
+  // Desplazamiento con el comportamiento que define la página, como el de un enlace o el foco
+  await page.evaluate(() => document.getElementById("necesidad-opciones").scrollIntoView({ block: "center" }));
+  const caja = await page.locator('input[value="organizacion"]').boundingBox();
+  await page.mouse.move(caja.x + 9, caja.y + 9);
+  await page.mouse.down();
+  await page.waitForTimeout(80);
+  await page.mouse.up();
+  const marcada = await page.locator('input[value="organizacion"]').isChecked();
+  console.log(`ESTABILIDAD ${info.project.name}: toque tras desplazamiento recibido=${marcada}`);
+  expect(marcada).toBe(true);
 });

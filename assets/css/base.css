@@ -37,7 +37,6 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-.suave{scroll-behavior:smooth} /* después de cargar: un enlace directo llega sin recorrido */
 body{margin:0;background:var(--negro);color:var(--tinta);font:400 1.0625rem/1.6 var(--texto);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -72,6 +71,5 @@ h3[tabindex]:focus{outline:none}
 .anima .revela.visto{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
-  .suave{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }

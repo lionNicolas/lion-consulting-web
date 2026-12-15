@@ -40,6 +40,6 @@ Si prefieren no cambiar el método todavía, basta fusionar el PR: el sitio func
 powershell -ExecutionPolicy Bypass -File tools/servidor.ps1 -Red
 ```
 
-La ventana muestra la dirección que debe escribir en el celular. Si Windows pregunta, permita el acceso solo en **redes privadas**. Cierre con Ctrl+C al terminar. Hágalo en una red de confianza: mientras esté abierto, los equipos de esa red pueden leer los archivos del proyecto.
+La ventana muestra la dirección que debe escribir en el celular. Si Windows pregunta, permita el acceso solo en **redes privadas**. Cierre con Ctrl+C al terminar. En este modo solo se entregan los archivos del sitio, no el resto del proyecto.
 
 Los enlaces de WhatsApp, correo y teléfono de la versión de revisión son los reales.
