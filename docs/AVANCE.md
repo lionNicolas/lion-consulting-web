@@ -15,7 +15,6 @@ Rama `feature/lion-commercial-redesign`, [Pull Request 1](https://github.com/lio
 
 ## Otras decisiones
 
-- Confirmar si los datos de ejemplo retirados del Gestor eran ficticios. Siguen en el historial: ver [Diagnóstico](DIAGNOSTICO.md).
 - Confirmar que la afirmación del Gestor sobre la clave del correo («nunca llega a nuestros servidores») es exacta.
 - Elegir si se mide el sitio y con qué herramienta.
 
