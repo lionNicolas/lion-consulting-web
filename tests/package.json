@@ -1,0 +1,6 @@
+{
+  "name": "lion-consulting-web-tests",
+  "private": true,
+  "scripts": { "test": "playwright test", "servir": "bash ../tools/preparar-publicacion.sh && http-server ../_sitio -p 4173 -s -c-1" },
+  "devDependencies": { "@axe-core/playwright": "4.10.2", "@playwright/test": "1.55.0", "http-server": "14.1.1" }
+}
