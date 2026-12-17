@@ -249,7 +249,7 @@ test("gestor: formulario, validación y mensaje siguen funcionando", async ({ pa
   await page.getByLabel(/Autorizo a Lion/).check();
   await page.getByRole("button", { name: "Solicitar demo" }).click();
   const href = await page.locator("#wa-link").getAttribute("href");
-  expect(href).toContain("https://wa.me/573208531175?text=");
+  expect(href).toContain("https://wa.me/573104575442?text=");
   expect(textoWa(href)).toContain("Café & Té");
   await page.goto("/");
   await page.locator(".pie").getByRole("link", { name: "Gestor de Facturas" }).click();
@@ -272,7 +272,7 @@ test.describe("sin JavaScript", () => {
   test("el contenido y los contactos siguen disponibles", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".frases a").last()).toBeVisible();
-    await expect(page.locator(".canales [data-wa]")).toHaveAttribute("href", /wa\.me\/573208531175\?text=Hola/);
+    await expect(page.locator(".canales [data-wa]")).toHaveAttribute("href", /wa\.me\/573104575442\?text=Hola/);
     await expect(page.locator("#formulario")).toBeHidden();
     await expect(page.locator("#conversacion noscript p")).toBeVisible();
   });

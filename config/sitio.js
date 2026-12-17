@@ -3,7 +3,7 @@
    Todo lo que se escriba aquí es público: no incluya claves ni datos de clientes. */
 window.Lion = {
   config: {
-    whatsapp: "573208531175", // con indicativo de país y sin signos
+    whatsapp: "573104575442", // con indicativo de país y sin signos
     correo: "info@lionconsulting.com.co",
     telefonos: [
       { nombre: "Ivonny Patiño", numero: "+573208531175", visible: "320 853 1175" },

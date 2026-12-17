@@ -40,3 +40,4 @@ Rama `feature/lion-commercial-redesign`, [Pull Request 1](https://github.com/lio
 
 - **2026-12-15.** Diagnóstico, rediseño, conversación guiada, SEO, pruebas y documentación.
 - **2026-12-15, fase 6.** Causa de los toques perdidos corregida y sin reintentos, autorización y datos sintéticos en el Gestor, constancia de autorización, edición sin pérdidas, carpeta publicable, borrador de política y protocolo de celulares.
+- **2026-12-17.** El WhatsApp comercial del sitio y del Gestor pasa a 310 457 5442. Los teléfonos para llamadas no cambian.

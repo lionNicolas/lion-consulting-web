@@ -2,7 +2,7 @@
 
 Tiempo estimado: 20 minutos por equipo. Use al menos un iPhone (Safari) y un Android (Chrome). Para abrir la página, siga «Ver la nueva página sin publicarla» en [DESPLIEGUE.md](DESPLIEGUE.md).
 
-**Antes de empezar.** Avise a Ivonny Patiño y Edilberto León: llegarán mensajes y llamadas reales. Use el nombre «PRUEBA» y datos inventados. No escriba información de clientes.
+**Antes de empezar.** Avise a Ivonny Patiño, a Edilberto León y a quien atienda el WhatsApp 310 457 5442: llegarán mensajes y llamadas reales. Use el nombre «PRUEBA» y datos inventados. No escriba información de clientes.
 
 Registre equipo, versión del sistema, navegador, fecha y quién probó. Marque cada fila con **Pasa**, **Falla** o **No aplica**. Si falla, tome captura y anote qué tocó justo antes.
 
@@ -19,7 +19,7 @@ Registre equipo, versión del sistema, navegador, fecha y quién probó. Marque 
 
 | # | Haga esto | Debe pasar |
 | --- | --- | --- |
-| B1 | «Escribir por WhatsApp» en la portada | Abre WhatsApp con el mensaje listo, dirigido al 320 853 1175 |
+| B1 | «Escribir por WhatsApp» en la portada | Abre WhatsApp con el mensaje listo, dirigido al 310 457 5442 |
 | B2 | Envíe el mensaje | Llega a la línea comercial |
 | B3 | Correo, en Contacto | Abre el correo con info@lionconsulting.com.co |
 | B4 | Cada teléfono, en Contacto | El marcador muestra el número correcto |
