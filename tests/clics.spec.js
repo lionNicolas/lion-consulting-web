@@ -68,3 +68,9 @@ test("la sección de transformación digital explica y lleva al Gestor", async (
   await s.getByRole("link", { name: "Conozca el Gestor de Facturas" }).click();
   await expect(page).toHaveURL(/\/gestor\//);
 });
+
+test("la frase del Gestor en «¿Qué necesita hoy su empresa?» lleva a su página", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".frases").getByRole("link", { name: /facturas de mis proveedores/ }).click();
+  await expect(page).toHaveURL(/\/gestor\//);
+});

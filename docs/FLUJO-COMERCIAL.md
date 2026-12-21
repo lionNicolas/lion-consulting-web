@@ -15,7 +15,7 @@ Visitante → elige una necesidad o un canal → conversación → reunión → 
 3. Nombre, medio preferido, teléfono o correo, reunión opcional y autorización de datos.
 4. Mensaje editable. Se envía por WhatsApp o correo, o se copia. Si el visitante edita el texto y luego cambia sus respuestas, se conserva su versión y se le ofrece la nueva.
 
-Las seis frases de «¿Qué necesita hoy su empresa?» abren la conversación con la necesidad ya marcada.
+Seis frases de «¿Qué necesita hoy su empresa?» abren la conversación con la necesidad ya marcada. Una séptima, sobre las facturas de proveedores, lleva a la página del Gestor de Facturas.
 
 ## Estados del envío
 
