@@ -45,6 +45,11 @@ test("cada destino importante está a tres clics o menos", async ({ page }, info
     visitadas.set(clave, base);
     await page.goto(url);
     const { directos, enMenu } = await enlaces(page);
+    // Lo que ya está en la página se alcanza bajando, sin clics
+    if (base === 0) for (const [nombre, es] of Object.entries(DESTINOS)) {
+      const id = ["nosotros", "digital", "necesidades", "enfoque", "contacto", "conversacion"].find((x) => es(new URL("#" + x, url)));
+      if (id && await page.locator("#" + id).count()) clics[nombre] = 0;
+    }
     for (const [lista, extra] of [[directos, 1], [enMenu, 2]]) {
       for (const href of lista) {
         const u = new URL(href), costo = base + extra;
