@@ -5,7 +5,7 @@ const { test, expect } = require("./base");
 const MAXIMO = 3;
 const DESTINOS = {
   "Nosotros": (u) => u.hash === "#nosotros",
-  "Transformación digital": (u) => u.hash === "#digital",
+  "Transformación digital (en Nuestro enfoque)": (u) => u.hash === "#enfoque" || u.hash === "#digital",
   "Necesidades": (u) => u.hash === "#necesidades",
   "Nuestro enfoque": (u) => u.hash === "#enfoque",
   "Contacto": (u) => u.hash === "#contacto",

@@ -2,7 +2,7 @@
 
 Visitante → elige una necesidad o un canal → conversación → reunión → diagnóstico → propuesta.
 
-**Regla de los tres clics.** Todo destino importante (secciones, WhatsApp, correo, teléfonos, conversación guiada, Gestor y su demo) está a tres clics o menos desde la portada. Abrir el menú del celular cuenta como un clic; desplazarse no cuenta. La prueba `tests/clics.spec.js` lo verifica en cada cambio.
+**Regla de los tres clics.** Todo destino importante (secciones, incluida la transformación digital dentro de «Nuestro enfoque», WhatsApp, correo, teléfonos, conversación guiada, Gestor y su demo) está a tres clics o menos desde la portada. Abrir el menú del celular cuenta como un clic; desplazarse no cuenta. La prueba `tests/clics.spec.js` lo verifica en cada cambio.
 
 ## Dos caminos
 
