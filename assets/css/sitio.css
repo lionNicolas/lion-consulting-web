@@ -201,3 +201,5 @@
 .frentes li:nth-child(2){transition-delay:.1s}
 .frentes li:nth-child(3){transition-delay:.2s}
 @media (max-width:900px){.enfoque .digital{grid-template-columns:minmax(0,1fr)}}
+/* Nombre del Gestor de Facturas, subrayado en el dorado de la marca */
+.marca-oro{text-decoration:underline;text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:.2em}
