@@ -31,6 +31,7 @@ npx playwright test
 | Fase 6. Longitudes máximas | Aprobada: avisa y conserva el texto completo |
 | Fase 6. Toques rápidos y repetidos | Aprobada: un doble toque avanza un solo paso |
 | Fase 6. Archivos publicados | Aprobada: `docs/`, `tests/` y `tools/` no están en la carpeta publicable |
+| Regla de los tres clics | Prueba automática: cada destino importante, a tres clics o menos desde la portada, en computador y celular |
 
 ## La falla intermitente del formulario
 

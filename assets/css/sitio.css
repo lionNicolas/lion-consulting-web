@@ -187,3 +187,18 @@
   .barra-movil .boton{min-height:48px;padding-inline:1em}
 }
 @keyframes asoma{from{transform:translateY(100%)}}
+
+/* Transformación digital */
+.digital{background:var(--negro);color:#fff;padding-block:var(--aire)}
+.digital .marco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,112px)}
+.cabeza-digital{align-self:start;display:grid;gap:20px}
+.antetitulo{color:var(--oro);font-size:.9rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.cabeza-digital p:last-child{max-width:30em;color:var(--gris-sobre-negro);font-size:1.15rem}
+.frentes li{display:grid;gap:12px;padding-block:clamp(24px,3vw,40px);border-top:1px solid var(--linea-oscura)}
+.frentes li:last-child{border-bottom:1px solid var(--linea-oscura)}
+.frentes h3{font-size:var(--t-s)}
+.frentes p{max-width:36em;color:var(--gris-sobre-negro)}
+.frentes .texto{justify-self:start;margin-left:-4px}
+.frentes li:nth-child(2){transition-delay:.1s}
+.frentes li:nth-child(3){transition-delay:.2s}
+@media (max-width:900px){.digital .marco{grid-template-columns:minmax(0,1fr)}}
