@@ -17,6 +17,12 @@ Visitante → elige una necesidad o un canal → conversación → reunión → 
 
 Seis frases de «¿Qué necesita hoy su empresa?» abren la conversación con la necesidad ya marcada. una séptima, que nombra el Gestor de Facturas subrayado en dorado, lleva a la página del Gestor de Facturas.
 
+### Asistente de preguntas frecuentes
+
+El botón flotante abre un chat con respuestas preparadas en `config/asistente.js`. Reconoce palabras clave, no usa inteligencia artificial y **no envía ni guarda lo que se escribe**. Si no tiene respuesta lo dice, y ofrece llevar la pregunta a WhatsApp; ahí sí sale, cuando el visitante la envía. No da conceptos sobre casos particulares.
+
+Para cambiar una respuesta edite ese archivo; el encabezado explica cada campo. La firma debe revisar los textos, en especial el de la obligación de tener revisor fiscal.
+
 ## Estados del envío
 
 | Estado | Significado |
@@ -61,6 +67,8 @@ No hay ninguna herramienta activa. El sitio ya emite estos eventos:
 | `pagina_vista` | Al conectar un proveedor | — |
 | `contacto_clic`, `reunion_clic` | Botones hacia contacto | `origen` |
 | `whatsapp_clic`, `correo_clic`, `llamada_clic` | Canales directos | `origen` |
+| `asistente_abierto`, `asistente_sin_respuesta` | Uso del asistente. Nunca incluye lo escrito | |
+| `asistente_tema` | Tema respondido | `tema` (código) |
 | `necesidad_elegida` | Frase pulsada | `necesidad` |
 | `formulario_inicio`, `formulario_avance` | Recorrido | `paso` |
 | `formulario_completo` | Llega a la revisión | `necesidad`, `medio`, `reunion` |
