@@ -127,3 +127,11 @@ footer{background:rgba(8,8,7,.6);border-top:1px solid var(--line)}
   .lane::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080807,transparent 22%,transparent 78%,#080807)}
   .shield svg{filter:none}
 }
+/* Regreso al sitio principal, siempre a la vista en la barra */
+.volver{display:flex;gap:26px;margin-left:auto;margin-right:10px}
+.volver a{display:inline-flex;align-items:center;gap:.4em;min-height:44px;color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.volver a.solo-ancho{font-weight:400;color:#dcd9cf}
+.volver span{color:var(--gold);transition:transform .3s var(--ease-out)}
+@media (hover:hover){.volver a:hover{color:var(--gold-hi)}.volver a:hover span{transform:translateX(-4px)}}
+@media (max-width:760px){.volver .solo-ancho{display:none}}
+@media (max-width:560px){.top .lion b{display:none}.volver{margin-left:4px;margin-right:auto}}
