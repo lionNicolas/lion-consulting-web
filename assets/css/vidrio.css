@@ -93,6 +93,9 @@ html{scroll-padding-top:100px}
 /* Enfoque */
 .pasos{gap:clamp(14px,1.8vw,24px)}
 .pasos li{padding:clamp(22px,2.4vw,32px);border-radius:var(--radio)}
+/* La luz de las líneas llega a cada paso, en orden */
+@media (min-width:961px){.pasos.recorre li{animation:llega 1.5s ease-out 1.3s}.pasos.recorre li:nth-child(2){animation-delay:2.1s}.pasos.recorre li:nth-child(3){animation-delay:2.9s}.pasos.recorre li:nth-child(4){animation-delay:3.7s}}
+@keyframes llega{35%{border-color:var(--oro);box-shadow:var(--vidrio-sombra),0 0 34px -6px rgba(201,170,82,.55)}}
 .enfoque .digital{border-color:var(--vidrio-linea)}
 .frentes{display:grid;gap:16px}
 .frentes li,.frentes li:last-child{padding:clamp(22px,2.6vw,34px);border-radius:var(--radio)}

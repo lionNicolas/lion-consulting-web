@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 DESTINO="${1:-_sitio}"
 PUBLICOS=(
   index.html favicon.ico icono-192.png apple-touch-icon.png robots.txt sitemap.xml CNAME .nojekyll
-  config/sitio.js
+  config/sitio.js config/asistente.js
   assets/css assets/js assets/images assets/brand assets/fonts
   gestor/index.html
 )

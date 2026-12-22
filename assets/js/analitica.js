@@ -4,7 +4,7 @@
    nombre, un correo, un teléfono o el texto de un mensaje no puede salir por aquí. */
 (function () {
   "use strict";
-  var PERMITIDAS = ["origen", "paso", "necesidad", "medio", "canal", "reunion", "modalidad"];
+  var PERMITIDAS = ["origen", "paso", "necesidad", "medio", "canal", "reunion", "modalidad", "tema"];
   var CODIGO = /^[a-z_]{1,30}$/;
   var proveedores = [];
 

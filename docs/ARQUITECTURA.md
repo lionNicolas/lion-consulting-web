@@ -4,12 +4,13 @@
 
 `index.html` contiene todo el texto y funciona sin JavaScript. Los scripts se cargan con `defer`, en este orden, y comparten el objeto `window.Lion`:
 
-1. `config/sitio.js`: datos comerciales.
+1. `config/sitio.js`: datos comerciales. `config/asistente.js`: preguntas y respuestas del asistente.
 2. `analitica.js`: reparte eventos a los proveedores conectados (hoy ninguno).
 3. `mensajes.js`: valida, limpia y redacta. No toca la página.
 4. `navegacion.js`: cabecera, menú, barra móvil y contactos desde la configuración.
-5. `movimiento.js`: revelado y luz de la portada.
+5. `movimiento.js`: revelado y luz que sigue el cursor. `hebras.js`: líneas de «Nuestro enfoque».
 6. `conversacion.js`: formulario de tres pasos, revisión y envío.
+7. `asistente.js`: preguntas frecuentes.
 
 ## Decisiones
 
@@ -21,6 +22,7 @@
 | Grabado en SVG girado con CSS | Pesa menos de 10 KB y lo mueve la tarjeta gráfica. No hace falta WebGL |
 | Gestor fuera del menú, enlazado en el pie | Es la página de un producto, no un acceso de clientes |
 | Sin «Acceso a clientes» | No existe todavía un portal que lo justifique |
+| Asistente con respuestas preparadas, sin IA | Funciona sin servidor ni costo, no envía lo que se escribe y solo dice lo que la firma confirmó. Uno con IA exige servidor (abajo) |
 | Pruebas en GitHub Actions | Gratis en repositorios públicos; no exige instalar nada en el equipo |
 | Fuentes alojadas en `assets/fonts/` | Mismas letras de antes (Bricolage Grotesque y Hanken Grotesk, licencia SIL OFL 1.1), solo alfabeto latino. Los visitantes no se conectan a Google |
 

@@ -22,7 +22,7 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 
 ## Componentes
 
-`.boton` (`-oro` principal, `-linea` secundario), `.texto` (acción menor), `.frases` (necesidades), `.canales` (contactos), `.opciones`, `.campo` y `.marcar` (formulario), `.estado` (seguimiento del envío).
+`.boton` (`-oro` principal, `-linea` secundario), `.texto` (acción menor), `.frases` (necesidades), `.canales` (contactos), `.opciones`, `.campo` y `.marcar` (formulario), `.asistente` y `.globo` (preguntas frecuentes), `.estado` (seguimiento del envío).
 
 ## Estilo vidrio (glassmorphism), estilo principal desde el 22-12-2026
 
@@ -38,11 +38,15 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 
 | Elemento | Comportamiento |
 | --- | --- |
-| Grabado | Dos tejidos giran en sentidos opuestos; se detienen fuera de pantalla |
-| Luz | Sigue el cursor en equipos con mouse |
-| Titular | Los tres renglones suben una vez |
-| Secciones | `.revela` aparece al llegar; las líneas se trazan de izquierda a derecha |
-| Formulario | Cada paso entra desde el lado hacia el que se avanza |
+| Portada | Los renglones suben, el grabado se abre girando y una luz cruza el escudo cada 9 s. Los dos tejidos giran en sentidos opuestos y se detienen fuera de pantalla |
+| Luz | Con mouse, sigue el cursor en la portada y dentro de cada tarjeta |
+| Titulares y tarjetas | Los titulares se descubren de izquierda a derecha; las tarjetas entran en cascada y un reflejo las cruza una vez |
+| Líneas de «Nuestro enfoque» | Llegan enredadas, un frente las ordena, una luz recorre cada una y llega a los cuatro pasos. Dura 5 s, queda quieta y se repite al volver. Con mouse se apartan al paso del cursor |
+| Fondo | En pantallas grandes, el grabado se desplaza más lento que el contenido (navegadores compatibles) |
+| Formulario | Los campos entran uno tras otro; la opción elegida se ilumina |
+| Menú y asistente | Enlaces y mensajes entran uno tras otro |
+
+Todo está en `animaciones.css`, `movimiento.js` y `hebras.js`.
 
 Con `prefers-reduced-motion` no hay animaciones. Sin JavaScript nada queda oculto.
 
