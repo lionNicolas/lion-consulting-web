@@ -44,6 +44,6 @@ Los anteriores siguen en el historial público desde el commit `15457cb`. Como e
 | No hay política de tratamiento de datos publicada, aunque los formularios citan la Ley 1581 de 2012 | Lion Consulting, con revisión jurídica |
 | El formulario del Gestor pedía nombre y celular **sin** casilla de autorización | Resuelto en la fase 6 |
 | El Gestor afirma que la clave del correo «nunca llega a nuestros servidores». Debe poder sustentarse | Lion Consulting |
-| Las fuentes se cargan desde Google, que recibe la dirección IP del visitante | Pendiente técnico |
+| Las fuentes se cargan desde Google, que recibe la dirección IP del visitante | Corregido el 22-12-2026: se alojan en el sitio |
 
 Las mediciones de antes y después están en [PRUEBAS.md](PRUEBAS.md).

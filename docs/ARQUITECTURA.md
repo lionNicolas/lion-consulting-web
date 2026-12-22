@@ -22,7 +22,7 @@
 | Gestor fuera del menú, enlazado en el pie | Es la página de un producto, no un acceso de clientes |
 | Sin «Acceso a clientes» | No existe todavía un portal que lo justifique |
 | Pruebas en GitHub Actions | Gratis en repositorios públicos; no exige instalar nada en el equipo |
-| Fuentes desde Google Fonts | Se conserva lo que ya usaba el sitio, con menos variantes. Alojarlas aquí es una mejora pendiente |
+| Fuentes alojadas en `assets/fonts/` | Mismas letras de antes (Bricolage Grotesque y Hanken Grotesk, licencia SIL OFL 1.1), solo alfabeto latino. Los visitantes no se conectan a Google |
 
 ## Seguridad
 

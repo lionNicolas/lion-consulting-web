@@ -3,7 +3,7 @@
 // que llegaba tarde. El clic caía en otro elemento. Ver docs/PRUEBAS.md.
 const { test, expect } = require("./base");
 
-const FUENTES = { titulares: /fonts\.gstatic\.com\/s\/bricolage/, texto: /fonts\.gstatic\.com\/s\/hanken/, ambas: /fonts\.gstatic\.com/ };
+const FUENTES = { titulares: /\/assets\/fonts\/bricolage-/, texto: /\/assets\/fonts\/hanken-/, ambas: /\/assets\/fonts\// };
 
 for (const [cual, patron] of Object.entries(FUENTES)) {
   test(`una fuente que llega a mitad del toque no lo anula (${cual})`, async ({ page }, info) => {

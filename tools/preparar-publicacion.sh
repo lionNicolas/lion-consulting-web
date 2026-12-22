@@ -7,7 +7,7 @@ DESTINO="${1:-_sitio}"
 PUBLICOS=(
   index.html robots.txt sitemap.xml CNAME .nojekyll
   config/sitio.js
-  assets/css assets/js assets/images assets/brand
+  assets/css assets/js assets/images assets/brand assets/fonts
   gestor/index.html
 )
 rm -rf "./$DESTINO"
