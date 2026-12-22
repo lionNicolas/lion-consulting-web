@@ -45,3 +45,4 @@ Léase primero al retomar el proyecto.
 - **2026-12-22, noche.** Vidrio más transparente y sin acabado mate: paneles sin desenfoque, con reflejos, y el grabado de Lion detrás.
 - **2026-12-22, noche.** Asistente de preguntas frecuentes, animaciones renovadas y enlace a Global Business Work en el pie. Publicado con el Pull Request 5. Pendiente: que la firma revise las respuestas de `config/asistente.js` (nómina y creación de empresas vienen del sitio anterior).
 - **2026-12-22, noche.** El Gestor de Facturas pasa al estilo vidrio, sin cambios en su funcionamiento.
+- **2026-12-22, noche.** Publicado el Gestor con vidrio (Pull Request 6). La firma lo probó en celular y reportó que se trababa: versión liviana para celulares y tabletas.
