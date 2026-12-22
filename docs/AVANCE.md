@@ -2,16 +2,15 @@
 
 Léase primero al retomar el proyecto.
 
-## Estado al 15 de diciembre de 2026
+## Estado al 22 de diciembre de 2026
 
-Rama `feature/lion-commercial-redesign`, [Pull Request 1](https://github.com/lionNicolas/lion-consulting-web/pull/1). **Sin fusionar ni publicar.** Fases 0 a 6 ejecutadas.
+**Publicado** en lionconsulting.com.co desde `main` ([Pull Request 1](https://github.com/lionNicolas/lion-consulting-web/pull/1)). Fases 0 a 6 ejecutadas.
 
-## Antes de publicar
+## Pendientes de la firma
 
 1. **Celulares:** completar el [protocolo](PROTOCOLO-CELULARES.md) en un iPhone y un Android.
 2. **Política de datos y términos de uso:** completar y aprobar ambos borradores con un abogado. Se entregaron en Word a la firma y no están en este repositorio. Incluyen la lista de puntos por validar: NIT y dirección, registro de la marca (símbolo ®), afirmaciones del sitio y publicidad según la Ley 43 de 1990.
 3. **Publicación:** autorizar la [propuesta](DESPLIEGUE.md) para publicar solo lo necesario. Requiere una cuenta administradora.
-4. **Aprobar y fusionar** el Pull Request.
 
 ## Otras decisiones
 
@@ -43,3 +42,5 @@ Rama `feature/lion-commercial-redesign`, [Pull Request 1](https://github.com/lio
 - **2026-12-21.** Transformación digital dentro de «Nuestro enfoque»: Gestor de Facturas, inteligencia artificial con criterio profesional y atención digital. Prueba de la regla de los tres clics. Frase del Gestor en «¿Qué necesita hoy su empresa?».
 - **2026-12-22.** Revisión contra una lista de 20 riesgos legales de sitios web. Fuentes alojadas en `assets/fonts/` (licencia SIL OFL 1.1): el sitio ya no hace solicitudes a Google. En el Gestor, contraste corregido en las notas de demostración y en la frase animada, y títulos de sección para lectores de pantalla. Borrador de términos de uso entregado en Word. Ícono para Google: `favicon.ico` en la raíz (48, 32 y 16 px) e ícono de 192 px; el Gestor también los enlaza. El sitio publicado no tenía ningún ícono.
 - **2026-12-22, tarde.** La conversación guiada ya no pide el nombre. El estilo vidrio (glassmorphism), con luces solo en los colores de Lion, pasa a ser el diseño principal (`assets/css/vidrio.css`). La firma aprobó publicar el rediseño completo.
+- **2026-12-22, noche.** Vidrio más transparente y sin acabado mate: paneles sin desenfoque, con reflejos, y el grabado de Lion detrás.
+- **2026-12-22, noche.** Asistente de preguntas frecuentes, animaciones renovadas y enlace a Global Business Work en el pie. Pendiente: que la firma revise las respuestas de `config/asistente.js` (nómina y creación de empresas vienen del sitio anterior).

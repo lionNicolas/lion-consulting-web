@@ -104,8 +104,9 @@
 .enfoque .cabeza p{font-size:1.15rem}
 .hebras{margin-block:clamp(40px,6vw,84px) clamp(28px,4vw,52px)}
 .hebras img{display:block;width:100%;height:clamp(130px,19vw,280px)}
-.anima .hebras img{clip-path:inset(0 100% 0 0);transition:clip-path 2.8s cubic-bezier(.5,0,.15,1)}
-.anima .hebras.visto img{clip-path:inset(0)}
+.hebras{position:relative}
+.hebras canvas{position:absolute;inset:0;width:100%;height:100%}
+.hebras.viva img{visibility:hidden}
 .pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3.5vw,56px);margin-bottom:clamp(44px,5vw,72px);counter-reset:paso}
 .pasos li{counter-increment:paso}
 .pasos h3{font-size:var(--t-s);margin-bottom:10px}

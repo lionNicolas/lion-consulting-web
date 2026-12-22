@@ -8,6 +8,7 @@ Página comercial de Lion Consulting S.A.S. en <https://lionconsulting.com.co>. 
 | --- | --- |
 | `index.html` | Página comercial: estructura y textos |
 | `config/sitio.js` | WhatsApp, correo, teléfonos, opciones del formulario y política de datos |
+| `config/asistente.js` | Preguntas y respuestas del asistente |
 | `assets/css/` | `base.css` (sistema de diseño) y `sitio.css` (secciones) |
 | `assets/js/` | Navegación, movimiento, mensajes, conversación guiada y analítica |
 | `assets/brand/`, `assets/images/` | Escudo oficial, iconos e imágenes |

@@ -27,18 +27,23 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/sitio.css">
 <link rel="stylesheet" href="assets/css/vidrio.css">
+<link rel="stylesheet" href="assets/css/animaciones.css">
+<link rel="stylesheet" href="assets/css/asistente.css">
 <link rel="stylesheet" href="assets/css/fuentes.css" media="print" id="fuentes">
 <noscript><link rel="stylesheet" href="assets/css/fuentes.css"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://lionconsulting.com.co/#organizacion","name":"Lion Consulting","legalName":"Lion Consulting S.A.S.","url":"https://lionconsulting.com.co/","logo":"https://lionconsulting.com.co/assets/brand/icono-512.png","email":"info@lionconsulting.com.co","telephone":"+573208531175","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"areaServed":{"@type":"Country","name":"Colombia"},"knowsAbout":["Consultoría empresarial","Consultoría financiera","Asesoría contable","Asesoría tributaria empresarial","Auditoría externa","Revisoría fiscal"]}
 </script>
 <script src="config/sitio.js" defer></script>
+<script src="config/asistente.js" defer></script>
 <script src="assets/js/fuentes.js" defer></script>
 <script src="assets/js/analitica.js" defer></script>
 <script src="assets/js/mensajes.js" defer></script>
 <script src="assets/js/navegacion.js" defer></script>
 <script src="assets/js/movimiento.js" defer></script>
+<script src="assets/js/hebras.js" defer></script>
 <script src="assets/js/conversacion.js" defer></script>
+<script src="assets/js/asistente.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" class="simbolos" aria-hidden="true">
@@ -182,6 +187,7 @@
           <li><a href="tel:+573208531175" data-tel="0" data-evento="llamada_clic" data-origen="contacto"><span>Llamar a Ivonny Patiño</span><b>320 853 1175</b></a></li>
           <li><a href="tel:+573124826781" data-tel="1" data-evento="llamada_clic" data-origen="contacto"><span>Llamar a Edilberto León</span><b>312 482 6781</b></a></li>
         </ul>
+        <button class="texto asistente-invita" type="button" data-asistente hidden>¿Tiene una duda rápida? Pregúntele al asistente</button>
       </div>
 
       <div class="conversacion" id="conversacion">
@@ -271,6 +277,7 @@
       <a href="#enfoque">Nuestro enfoque</a>
       <a href="#contacto">Contacto</a>
       <a href="gestor/index.html">Gestor de Facturas</a>
+      <a href="https://globalbusinesswork.com.co/" target="_blank" rel="noopener">Global Business Work <span aria-hidden="true">↗</span></a>
       <a data-privacidad href="#" hidden>Tratamiento de datos</a>
     </nav>
     <p>Bogotá, Colombia</p>
@@ -281,5 +288,22 @@
   <a class="boton boton-oro" href="#contacto" data-evento="contacto_clic" data-origen="barra_movil">Hablemos de su empresa</a>
   <a class="boton boton-linea" href="https://wa.me/573104575442?text=Hola%2C%20estoy%20interesado%20en%20conocer%20c%C3%B3mo%20Lion%20Consulting%20puede%20acompa%C3%B1ar%20a%20nuestra%20empresa.%20Me%20gustar%C3%ADa%20conversar%20con%20un%20asesor." target="_blank" rel="noopener" data-wa="general" data-evento="whatsapp_clic" data-origen="barra_movil">WhatsApp</a>
 </div>
+
+<button class="abrir-asistente" id="abrir-asistente" type="button" aria-expanded="false" aria-controls="asistente" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>¿Tiene preguntas?</span>
+</button>
+<dialog class="asistente" id="asistente" aria-labelledby="asistente-titulo">
+  <div class="asistente-cabeza">
+    <div><h2 id="asistente-titulo" tabindex="-1">Preguntas frecuentes</h2><p>Asistente automático. No guarda lo que escribe.</p></div>
+    <button class="cerrar-menu" id="cerrar-asistente" type="button" aria-label="Cerrar el asistente"><i></i><i></i></button>
+  </div>
+  <div class="asistente-mensajes" id="asistente-mensajes" role="log" aria-label="Conversación con el asistente" tabindex="0"></div>
+  <div class="asistente-temas" id="asistente-temas" role="group" aria-label="Preguntas sugeridas"></div>
+  <form class="asistente-form" id="asistente-form">
+    <label class="oculto" for="asistente-pregunta">Escriba su pregunta</label>
+    <input id="asistente-pregunta" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Escriba su pregunta">
+    <button class="asistente-enviar" type="submit" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</dialog>
 </body>
 </html>

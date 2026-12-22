@@ -6,7 +6,7 @@ GitHub Pages publica **todo** el contenido de la raíz de `main`. Al fusionar es
 
 ## Propuesta
 
-Publicar solo la carpeta que arma `tools/preparar-publicacion.sh`, que funciona con una lista de lo permitido: `index.html`, `gestor/index.html`, `config/sitio.js`, `assets/`, `robots.txt`, `sitemap.xml`, `CNAME` y `.nojekyll`. Las pruebas ya corren contra esa carpeta, de modo que está comprobado que basta.
+Publicar solo la carpeta que arma `tools/preparar-publicacion.sh`, que funciona con una lista de lo permitido: `index.html`, `gestor/index.html`, `config/`, `assets/`, `robots.txt`, `sitemap.xml`, `CNAME` y `.nojekyll`. Las pruebas ya corren contra esa carpeta, de modo que está comprobado que basta.
 
 No tiene costo. **No está activada:** el flujo propuesto está en [`propuestas/publicar.yml`](propuestas/publicar.yml), fuera de `.github/workflows/`, y no se ejecuta.
 
