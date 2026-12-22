@@ -73,6 +73,7 @@
     if (silencioso) return;
     $("p" + n).focus({ preventScroll: true });
     if ($("conversacion").getBoundingClientRect().top < 0) $("conversacion").scrollIntoView({ behavior: "instant" });
+    ultimoCambio = performance.now(); // en un equipo lento, la pausa cuenta desde que el paso ya se ve
   }
   function iniciar() { if (!iniciado) { iniciado = true; medir("formulario_inicio", {}); } }
 

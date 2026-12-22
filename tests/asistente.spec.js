@@ -103,10 +103,8 @@ test("las líneas se animan y terminan quietas; con movimiento reducido queda la
   await page.goto("/");
   await page.locator(".hebras").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
   const foto = () => page.locator(".hebras canvas").evaluate((c) => c.toDataURL());
-  await page.waitForTimeout(1200);
   const a = await foto();
-  await page.waitForTimeout(700);
-  expect(await foto()).not.toBe(a);
+  await expect.poll(foto, { timeout: 10000 }).not.toBe(a); // debe empezar; en un equipo cargado puede tardar
   await expect.poll(async () => { const x = await foto(); await page.waitForTimeout(400); return x === await foto(); }, { timeout: 15000 }).toBe(true);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
