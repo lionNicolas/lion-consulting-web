@@ -6,8 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
+  # Tres partes simultaneas de la misma lista: entre todas corren cada prueba una vez
   pruebas:
     runs-on: ubuntu-24.04
+    strategy: { fail-fast: false, matrix: { parte: [1, 2, 3] } }
     timeout-minutes: 20
     defaults: { run: { working-directory: tests } }
     steps:
@@ -16,21 +18,27 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npx playwright test
+      - run: npx playwright test --shard=${{ matrix.parte }}/3
         env: { CAPTURAS: 1 }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: capturas, path: tests/capturas, if-no-files-found: ignore }
+        with: { name: "capturas-${{ matrix.parte }}", path: tests/capturas, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: failure()
-        with: { name: evidencia-de-fallas, path: tests/test-results, if-no-files-found: ignore }
+        with: { name: "evidencia-de-fallas-${{ matrix.parte }}", path: tests/test-results, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.parte == 1
         with: { name: sitio-para-revision, path: _sitio, include-hidden-files: true }
 
   # Repite los recorridos de formularios y toques donde hubo fallas esporádicas. Sin reintentos
   estabilidad:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { equipo: iphone-safari, motor: webkit }
+          - { equipo: escritorio-firefox, motor: firefox }
     timeout-minutes: 20
     defaults: { run: { working-directory: tests } }
     steps:
@@ -38,11 +46,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps firefox webkit
-      - run: npx playwright test -g "valida campos|analítica no|permite volver|constancia|editado|doble toque|toques en pantalla|fuente que llega|moviéndose|justo después" --repeat-each=8 --workers=4 --project=iphone-safari --project=escritorio-firefox
+      - run: npx playwright install --with-deps ${{ matrix.motor }}
+      - run: npx playwright test -g "valida campos|analítica no|permite volver|constancia|editado|doble toque|toques en pantalla|fuente que llega|moviéndose|justo después" --repeat-each=8 --workers=4 --project=${{ matrix.equipo }}
       - uses: actions/upload-artifact@v4
         if: failure()
-        with: { name: evidencia-estabilidad, path: tests/test-results, if-no-files-found: ignore }
+        with: { name: "evidencia-estabilidad-${{ matrix.equipo }}", path: tests/test-results, if-no-files-found: ignore }
 
   lighthouse:
     runs-on: ubuntu-24.04
