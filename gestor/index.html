@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/icono-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Gestor de Facturas</title>
 <meta name="description" content="Gestor de Facturas, de Lion Consulting: las facturas electrónicas de tus proveedores, del correo al software contable.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/brand/icono-180.png">
+<link rel="stylesheet" href="../assets/css/fuentes-gestor.css">
 <style>
 /* Layout: el escudo de Lion es la compuerta. Arriba, las facturas entran al escudo y salen como líneas contables; abajo, la historia fija al hacer scroll, una frase que se ilumina y el formulario. Alineado a la izquierda. */
 :root{
@@ -105,7 +104,7 @@ p{margin:0}
 .shield svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 40px rgba(201,170,82,.25))}
 .shield::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(201,170,82,.22),transparent);animation:breathe 4.8s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
-.gate-note{margin-top:14px;font-size:.8rem;color:#77756c}
+.gate-note{margin-top:14px;font-size:.8rem;color:#8f8c82}
 @media (hover:hover) and (pointer:fine){.gate:hover .track{animation-play-state:paused}}
 
 /* Historia fija */
@@ -121,7 +120,7 @@ p{margin:0}
 .live .cap.on{opacity:1}
 .bar{height:2px;background:var(--line-dark);border-radius:2px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(1)}
-.sample{font-size:.8rem;color:#77756c}
+.sample{font-size:.8rem;color:#8f8c82}
 
 .stage{position:relative;min-width:0;display:grid;gap:14px;font-size:.88rem}
 .mail{background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center}
@@ -158,10 +157,12 @@ tr.sum td{border-bottom:0;font-weight:700;padding-top:8px}
 }
 
 /* Frase que se ilumina */
+/* Solo para lectores de pantalla */
+.oculto{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .statement{padding-block:clamp(96px,14vw,180px) clamp(64px,9vw,110px)}
 .statement p{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.6vw,4.6rem);line-height:1.03;letter-spacing:-.035em;font-variation-settings:"wdth" 80;max-width:15ch}
 .statement .w{transition:color 240ms ease}
-.live .statement .w{color:#cfccc0}
+.live .statement .w{color:#8a877d}
 .live .statement .w.lit{color:var(--text)}
 
 /* Tres hechos */
@@ -208,6 +209,10 @@ form{background:var(--surface);border:1px solid var(--line);border-radius:20px;p
 .field input:focus,.field select:focus{outline:none;border-color:var(--gold-text);box-shadow:0 0 0 3px rgba(201,170,82,.28)}
 .field.err input{border-color:#b3372f}
 .field .msg{color:#a3312a;font-size:.85rem}
+.consent{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:.9rem;color:var(--muted);align-items:start}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--gold-text)}
+.consent input[aria-invalid=true]{outline:2px solid #b3372f;outline-offset:2px}
+.consent-msg{color:#a3312a;font-size:.85rem}
 form .btn{justify-self:start}
 .done{display:grid;gap:14px}
 .done h3{font-size:1.6rem}
@@ -270,16 +275,16 @@ footer .lion svg{width:44px}
       <div class="gate rise" aria-label="Ejemplo: facturas que entran al Gestor y salen como cuentas contables">
         <div class="gate-row">
           <div class="lane in" aria-hidden="true"><div class="track num">
-            <div class="inv"><b>Distribuidora Andina</b><span>FE-4821 · $2.487.100</span></div>
-            <div class="inv"><b>Transportes Sabana</b><span>FE-77012 · $1.150.000</span></div>
-            <div class="inv"><b>Papelería El Cid</b><span>FV-1190 · $356.000</span></div>
-            <div class="inv"><b>Tecnoservicios S.A.S.</b><span>SETT-208 · $4.760.000</span></div>
-            <div class="inv"><b>Aseo Total Ltda.</b><span>FE-3305 · $612.400</span></div>
-            <div class="inv"><b>Distribuidora Andina</b><span>FE-4821 · $2.487.100</span></div>
-            <div class="inv"><b>Transportes Sabana</b><span>FE-77012 · $1.150.000</span></div>
-            <div class="inv"><b>Papelería El Cid</b><span>FV-1190 · $356.000</span></div>
-            <div class="inv"><b>Tecnoservicios S.A.S.</b><span>SETT-208 · $4.760.000</span></div>
-            <div class="inv"><b>Aseo Total Ltda.</b><span>FE-3305 · $612.400</span></div>
+            <div class="inv"><b>Proveedor Demo Uno</b><span>DEMO-001 · $2.487.100</span></div>
+            <div class="inv"><b>Proveedor Demo Dos</b><span>DEMO-002 · $1.150.000</span></div>
+            <div class="inv"><b>Proveedor Demo Tres</b><span>DEMO-003 · $356.000</span></div>
+            <div class="inv"><b>Proveedor Demo Cuatro</b><span>DEMO-004 · $4.760.000</span></div>
+            <div class="inv"><b>Proveedor Demo Cinco</b><span>DEMO-005 · $612.400</span></div>
+            <div class="inv"><b>Proveedor Demo Uno</b><span>DEMO-001 · $2.487.100</span></div>
+            <div class="inv"><b>Proveedor Demo Dos</b><span>DEMO-002 · $1.150.000</span></div>
+            <div class="inv"><b>Proveedor Demo Tres</b><span>DEMO-003 · $356.000</span></div>
+            <div class="inv"><b>Proveedor Demo Cuatro</b><span>DEMO-004 · $4.760.000</span></div>
+            <div class="inv"><b>Proveedor Demo Cinco</b><span>DEMO-005 · $612.400</span></div>
           </div></div>
           <div class="shield"><svg viewBox="14 7 138 145" role="img" aria-label="Escudo de Lion Consulting"><use href="#lion-mark" fill="currentColor"/></svg></div>
           <div class="lane out" aria-hidden="true"><div class="track num">
@@ -295,29 +300,30 @@ footer .lion svg{width:44px}
             <div class="acc"><b>523550</b><span>Fletes · Débito</span></div>
           </div></div>
         </div>
-        <p class="gate-note">Datos de ejemplo.</p>
+        <p class="gate-note">Demostración. Las empresas, los NIT, las facturas y los valores son ficticios.</p>
       </div>
     </div>
   </section>
 
-  <section class="story" id="historia" aria-label="Cómo funciona">
+  <section class="story" id="historia" aria-labelledby="t-historia">
+    <h2 class="oculto" id="t-historia">Cómo funciona</h2>
     <div class="wrap pin">
       <div class="captions">
         <div class="cap" data-i="0"><span class="n">1</span><h3>La factura llega al correo.</h3></div>
         <div class="cap" data-i="1"><span class="n">2</span><h3>El Gestor lee el XML.</h3></div>
         <div class="cap" data-i="2"><span class="n">3</span><h3>El asiento queda listo.</h3></div>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-        <p class="sample">Factura y asiento de ejemplo.</p>
+        <p class="sample">Demostración: factura y asiento ficticios.</p>
       </div>
 
       <div class="stage">
         <div class="mail" id="s-mail">
-          <span class="av" aria-hidden="true">DA</span>
-          <div><b>Distribuidora Andina S.A.S.</b><span>FE-4821.zip · Factura electrónica</span></div>
+          <span class="av" aria-hidden="true">PD</span>
+          <div><b>Proveedor Demo Uno</b><span>DEMO-001.zip · Factura electrónica</span></div>
           <em>Nueva</em>
         </div>
         <div class="doc num" id="s-doc">
-          <div class="head">Factura FE-4821 <span>NIT 900.482.117-3</span></div>
+          <div class="head">Factura DEMO-001 <span>NIT 000.000.000-0</span></div>
           <div class="r" data-k="0"><span>Resmas papel carta × 50</span><span>1.250.000</span></div>
           <div class="r" data-k="0"><span>Tóner impresora × 4</span><span>840.000</span></div>
           <div class="r" data-k="1"><span>IVA 19 %</span><span>397.100</span></div>
@@ -342,7 +348,8 @@ footer .lion svg{width:44px}
     <div class="wrap"><p id="frase">Tu equipo deja de digitar facturas y empieza a revisarlas.</p></div>
   </section>
 
-  <section class="points" aria-label="Lo esencial">
+  <section class="points" aria-labelledby="t-esencial">
+    <h2 class="oculto" id="t-esencial">Lo esencial</h2>
     <div class="wrap grid">
       <div class="point"><h3>Lee el XML</h3><p>NIT, CUFE, valores e impuestos, tal como los reporta la DIAN.</p></div>
       <div class="point"><h3>Aprende tus cuentas</h3><p>Cada producto va a la cuenta que tú definiste.</p></div>
@@ -385,6 +392,8 @@ footer .lion svg{width:44px}
             <div class="field"><label for="f-empresas">Empresas que manejas</label>
               <select id="f-empresas" name="empresas"><option>1</option><option>2 a 5</option><option>6 a 20</option><option>Más de 20</option></select></div>
           </div>
+          <div class="consent"><input id="f-datos" name="datos" type="checkbox" required aria-describedby="datos-info datos-msg"><div><label for="f-datos">Autorizo a Lion Consulting S.A.S. a tratar mis datos personales para atender esta solicitud y coordinar la demo del Gestor de Facturas, conforme a la Ley 1581 de 2012.</label> <span id="datos-info">Puedes conocer, actualizar, rectificar o suprimir tus datos, y revocar esta autorización, escribiendo a info@lionconsulting.com.co.</span> <a id="datos-politica" href="#" hidden>Política de tratamiento de datos</a></div></div>
+          <span class="consent-msg" id="datos-msg" role="alert" hidden>Para preparar la solicitud, autoriza el tratamiento de tus datos.</span>
           <button class="btn btn-dark" type="submit">Solicitar demo</button>
         </div>
         <div class="done" id="form-done" hidden>
@@ -412,6 +421,10 @@ footer .lion svg{width:44px}
 <script>
 /* Número de WhatsApp de ventas, con indicativo y sin signos. Ej: "573001234567". */
 var WHATSAPP_VENTAS = "573104575442";
+/* Autorización de datos. Si cambia el texto de la casilla, cambie también la versión.
+   POLITICA_DATOS: dirección de la política aprobada; mientras esté vacía, el enlace no se muestra. */
+var AUTORIZACION_VERSION = "GESTOR-2026-12-v1";
+var POLITICA_DATOS = "";
 
 (function(){
   var root = document.documentElement;
@@ -497,6 +510,15 @@ var WHATSAPP_VENTAS = "573104575442";
   var form = document.getElementById("demo-form");
   var fields = document.getElementById("form-fields"), done = document.getElementById("form-done");
   var resumen = document.getElementById("resumen"), wa = document.getElementById("wa-link");
+  /* Autorización: se anota la hora en que se marca, y se borra si se desmarca */
+  var datos = document.getElementById("f-datos"), datosMsg = document.getElementById("datos-msg"), autorizadoEl = null;
+  if (POLITICA_DATOS) { var pol = document.getElementById("datos-politica"); pol.href = POLITICA_DATOS; pol.hidden = false; }
+  function errDatos(bad){ datosMsg.hidden = !bad; datos.setAttribute("aria-invalid", bad ? "true" : "false"); }
+  datos.addEventListener("change", function(){ autorizadoEl = datos.checked ? new Date() : null; if (datos.checked) errDatos(false); });
+  function constancia(){
+    var f = (autorizadoEl || new Date()).toLocaleString("es-CO", { timeZone: "America/Bogota", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+    return "Autorización de datos: sí, versión " + AUTORIZACION_VERSION + ", " + f + " (hora de Colombia)";
+  }
   function setErr(input, bad){
     var f = input.closest(".field"); f.classList.toggle("err", bad);
     f.querySelector(".msg").hidden = !bad; input.setAttribute("aria-invalid", bad ? "true" : "false");
@@ -507,10 +529,12 @@ var WHATSAPP_VENTAS = "573104575442";
     var checks = [[n, !n.value.trim()], [em, !em.value.trim()], [t, t.value.replace(/\D/g, "").length < 10]];
     var first = null;
     checks.forEach(function(x){ setErr(x[0], x[1]); if (x[1] && !first) first = x[0]; });
+    errDatos(!datos.checked);
+    if (!datos.checked && !first) first = datos;
     if (first) { first.focus(); return; }
     var texto = "Hola, quiero agendar una demo del Gestor de Facturas.\n" +
       "Nombre: " + n.value.trim() + "\nEmpresa o firma: " + em.value.trim() +
-      "\nCelular: " + t.value.trim() + "\nEmpresas que manejo: " + form.empresas.value;
+      "\nCelular: " + t.value.trim() + "\nEmpresas que manejo: " + form.empresas.value + "\n" + constancia();
     resumen.textContent = texto;
     if (WHATSAPP_VENTAS) { wa.href = "https://wa.me/" + WHATSAPP_VENTAS + "?text=" + encodeURIComponent(texto); wa.hidden = false; }
     else { wa.hidden = true; document.getElementById("done-msg").textContent = "Copia la solicitud y envíala a nuestro equipo comercial."; }

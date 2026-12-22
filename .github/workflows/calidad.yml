@@ -1,0 +1,69 @@
+# Pruebas del sitio en cada Pull Request. Solo lee el repositorio: no publica ni usa secretos.
+name: Calidad
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults: { run: { working-directory: tests } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test
+        env: { CAPTURAS: 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: capturas, path: tests/capturas, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: evidencia-de-fallas, path: tests/test-results, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sitio-para-revision, path: _sitio, include-hidden-files: true }
+
+  # Repite los recorridos de formularios y toques donde hubo fallas esporádicas. Sin reintentos
+  estabilidad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults: { run: { working-directory: tests } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps firefox webkit
+      - run: npx playwright test -g "valida campos|analítica no|permite volver|constancia|editado|doble toque|toques en pantalla|fuente que llega|moviéndose|justo después" --repeat-each=8 --workers=4 --project=iphone-safari --project=escritorio-firefox
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: evidencia-estabilidad, path: tests/test-results, if-no-files-found: ignore }
+
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Medir esta versión y la publicada (laboratorio, 3 corridas cada una)
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @lhci/cli@0.15.1
+          bash ../tools/preparar-publicacion.sh
+          find ../_sitio \( -name "*.html" -o -name "*.css" -o -name "*.js" -o -name "*.svg" \) -type f -exec gzip -k {} + # GitHub Pages también comprime
+          npx http-server ../_sitio -p 4173 -s -g &
+          sleep 3
+          medir() { rm -rf .lighthouseci; npx lhci collect --config=lighthouserc.json --url="$2" ${3:-} >/dev/null; mkdir -p "$1"; cp .lighthouseci/lhr-*.json "$1"; }
+          medir publicada-movil https://lionconsulting.com.co/
+          medir nueva-escritorio http://localhost:4173/ --settings.preset=desktop
+          medir gestor-movil http://localhost:4173/gestor/
+          medir nueva-movil http://localhost:4173/
+          node resumen-lighthouse.js publicada-movil nueva-movil nueva-escritorio gestor-movil
+          npx lhci assert --config=lighthouserc.json
