@@ -44,6 +44,7 @@
 <script src="assets/js/navegacion.js" defer></script>
 <script src="assets/js/movimiento.js" defer></script>
 <script src="assets/js/hebras.js" defer></script>
+<script src="assets/js/interaccion.js" defer></script>
 <script src="assets/js/conversacion.js" defer></script>
 <script src="assets/js/asistente.js" defer></script>
 </head>
@@ -124,9 +125,9 @@
     <div class="marco">
       <h2 id="t-nosotros" class="tesis revela">Detrás de cada cifra hay una decisión. Estamos para que usted la tome con información confiable.</h2>
       <div class="valores">
-        <div class="revela"><h3>Una mirada completa</h3><p>Lo contable, lo tributario, lo financiero y la auditoría se analizan en conjunto, con un mismo equipo de profesionales bilingües.</p></div>
-        <div class="revela"><h3>Control y cumplimiento</h3><p>Acompañamos la gestión de su empresa con respaldo normativo, para que las obligaciones no le quiten tiempo al negocio.</p></div>
-        <div class="revela"><h3>Criterio y tecnología</h3><p>Usamos inteligencia artificial como apoyo. El criterio de nuestros profesionales respalda cada recomendación.</p></div>
+        <div class="revela"><h3>Una mirada completa</h3><p>Lo contable, lo tributario, lo financiero y la auditoría se analizan en conjunto, con un mismo equipo de profesionales bilingües.</p><details><summary>Qué abarca</summary><ul><li>Estados financieros y flujo de caja</li><li>Impuestos nacionales y distritales</li><li>Auditoría y revisoría fiscal</li></ul></details></div>
+        <div class="revela"><h3>Control y cumplimiento</h3><p>Acompañamos la gestión de su empresa con respaldo normativo, para que las obligaciones no le quiten tiempo al negocio.</p><details><summary>Cómo lo hacemos</summary><ul><li>Planeación tributaria</li><li>Revisión de riesgos y contingencias</li><li>Control interno</li></ul></details></div>
+        <div class="revela"><h3>Criterio y tecnología</h3><p>Usamos inteligencia artificial como apoyo. El criterio de nuestros profesionales respalda cada recomendación.</p><details><summary>Qué cambia para usted</summary><ul><li>Menos digitación, con nuestro Gestor de Facturas</li><li>Atención virtual o presencial</li><li>Un profesional detrás de cada respuesta</li></ul></details></div>
       </div>
     </div>
   </section>
@@ -138,6 +139,7 @@
       <div class="titular revela">
         <h2 id="t-necesidades">¿Qué necesita hoy su empresa?</h2>
         <p>Elija la frase que más se parezca a su situación. La conversación empieza ahí.</p>
+        <p class="pista" id="pista" aria-hidden="true" hidden><b>Por dónde empezamos</b><span></span></p>
       </div>
       <ul class="frases">
         <li class="revela"><a href="#conversacion" data-necesidad="organizacion">Necesito mayor control sobre las finanzas de mi empresa.</a></li>
@@ -157,6 +159,11 @@
       <p class="revela">Cada empresa es distinta. Por eso no publicamos paquetes: estructuramos una propuesta después de conocer la suya.</p>
     </div>
     <div class="hebras" aria-hidden="true"><img src="assets/images/hebras.svg" alt="" width="1200" height="240" loading="lazy"></div>
+    <div class="marco ordenar" id="ordenar" hidden>
+      <span aria-hidden="true">Enredado</span>
+      <input type="range" id="orden" min="0" max="100" value="100" step="1" aria-label="Deslice para ordenar las líneas, de la conversación al acompañamiento">
+      <span aria-hidden="true">En orden</span>
+    </div>
     <div class="marco">
       <ol class="pasos">
         <li class="revela"><h3>Conversación</h3><p>Usted nos cuenta qué está pasando y qué espera lograr.</p></li>

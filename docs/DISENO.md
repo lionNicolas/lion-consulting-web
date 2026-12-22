@@ -35,6 +35,22 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 - **Celulares y tabletas:** `assets/css/movil.css` (y el bloque final de `gestor-vidrio.css`) conserva el cristal sin filtros, desenfoques, máscaras ni giros continuos, y usa `guilloche-liviano.svg`. Al agregar efectos, no los ponga ahí sin medir: son los que traban el desplazamiento.
 - **Gestor de Facturas:** el mismo vidrio, en `assets/css/gestor-vidrio.css`. Conserva su propia tipografía condensada y sus animaciones. Quitar la línea que lo carga en `gestor/index.html` devuelve el estilo claro.
 
+## Remodelación: tres colores por sección (22-12-2026)
+
+`assets/css/paleta.css` se carga de última y reparte negro, blanco y dorado: portada negra, Nosotros en blanco, franja dorada, Necesidades y Enfoque en negro con cristal, Transformación digital en un panel dorado y Contacto en blanco con el formulario negro. Quitarla devuelve el estilo vidrio negro.
+
+## Interacción
+
+| Dónde | Qué puede hacer el visitante |
+| --- | --- |
+| Portada | Mover el cursor inclina el escudo; al tocarlo, el grabado gira |
+| Nosotros | Abrir cada tarjeta para ver qué abarca |
+| Necesidades | Con mouse o teclado, ver el primer paso de cada frase |
+| Enfoque | Deslizar un control, o tocar un paso, para ordenar las líneas (`hebras.js`) |
+| Gestor | Leer facturas de ejemplo, cambiar cuentas y calcular el tiempo de digitación (`gestor-interactivo.js`) |
+
+La prueba del Gestor usa datos ficticios y no se conecta al producto. La calculadora solo multiplica lo que indica la persona: no promete ahorro.
+
 ## Movimiento
 
 | Elemento | Comportamiento |

@@ -130,3 +130,33 @@
   .lectura-hoja{padding:10px 8px;gap:6px}
   .lectura-libro span{padding:6px 8px}
 }
+
+/* Interacción */
+.valores details{margin-top:16px;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent)}
+.valores summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600;cursor:pointer;list-style:none}
+.valores summary::-webkit-details-marker{display:none}
+.valores summary::after{content:"+";font:400 1.7rem/1 var(--titulares);transition:transform .35s var(--salida)}
+.valores details[open] summary::after{transform:rotate(45deg)}
+.valores details li{padding:7px 0 7px 20px;position:relative}
+.valores details li::before{content:"";position:absolute;left:2px;top:1.05em;width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
+.anima .valores details[open] li{animation:llegada .45s var(--salida) backwards}
+.anima .valores details[open] li:nth-child(2){animation-delay:.07s}
+.anima .valores details[open] li:nth-child(3){animation-delay:.14s}
+
+.pista{display:grid;gap:6px;margin-top:22px;padding:18px 20px;border:1px solid rgba(201,170,82,.5);border-radius:16px;background:rgba(201,170,82,.1)}
+.titular .pista{color:#fff;font-size:1.08rem}
+.pista b{color:var(--oro-claro);font-size:.85rem;font-weight:600}
+.pista.nueva span{animation:llegada .4s var(--salida)}
+
+.ordenar{display:flex;align-items:center;gap:18px;margin-block:0 clamp(28px,4vw,52px);color:var(--gris-vidrio);font-size:.95rem}
+.ordenar input{--v:100%;flex:1;min-width:0;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,var(--oro) var(--v),rgba(255,255,255,.22) var(--v)) center/100% 3px no-repeat;cursor:grab}
+.ordenar input:active{cursor:grabbing}
+.ordenar input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border:3px solid var(--negro);border-radius:50%;background:var(--oro-claro);box-shadow:0 0 0 1.5px var(--oro),0 0 26px rgba(201,170,82,.6)}
+.ordenar input::-moz-range-thumb{width:30px;height:30px;border:3px solid var(--negro);border-radius:50%;background:var(--oro-claro);box-shadow:0 0 0 1.5px var(--oro),0 0 26px rgba(201,170,82,.6)}
+.pasos.tocables li{cursor:pointer}
+.pasos.tocables li h3::before{color:transparent;transition:color .6s}
+.pasos.tocables li.alcanzado h3::before{color:var(--oro)}
+.pasos.tocables li.actual{border-color:var(--oro)}
+@media (hover:hover){.pasos.tocables li:hover{border-color:var(--oro-claro)}}
+.valores{align-items:start}
+@media (min-width:901px){.valores>div{min-height:23rem}}

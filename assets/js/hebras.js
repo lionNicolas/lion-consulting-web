@@ -10,6 +10,7 @@
 
   var N = 13, DURACION = 5200, PI2 = Math.PI * 2;
   var ancho = 0, alto = 0, avance = 0, inicio = 0, cuadro = 0, aLaVista = false;
+  var alAvanzar = null, manual = false, destino = 1;
   var raton = { x: 0, y: 0, fuerza: 0, meta: 0 };
   var hebras = [];
   // Valores fijos: el dibujo final siempre es el mismo
@@ -40,17 +41,18 @@
     c.stroke();
   }
   function dibujar(p) {
+    if (alAvanzar) alAvanzar(p);
     c.clearRect(0, 0, ancho, alto);
     var frente = p * 1.5, color = c.createLinearGradient(0, 0, ancho, 0);
     // Detrás del frente, dorado pleno; delante, dorado apagado
     var a = Math.min(1, Math.max(0, frente - .3)), b = Math.min(1, frente);
     color.addColorStop(0, "rgba(201,170,82,.8)"); color.addColorStop(a, "rgba(201,170,82,.95)");
     color.addColorStop(b, p >= 1 ? "rgba(201,170,82,.95)" : "rgba(201,170,82,.38)"); color.addColorStop(1, p >= 1 ? "rgba(201,170,82,.95)" : "rgba(201,170,82,.38)");
-    c.globalAlpha = suave(p / .12);
+    c.globalAlpha = manual ? 1 : suave(p / .12);
     c.lineWidth = 1.1; c.strokeStyle = color;
     hebras.forEach(function (h) { trazar(h, p, 0, 1); });
     c.globalAlpha = 1;
-    if (p >= 1) return;
+    if (p >= 1 || manual) return; // las luces solo acompañan el recorrido automático
     c.lineWidth = 2;
     hebras.forEach(function (h) {
       var cabeza = (p - h.luz) / (1 - h.luz) * 1.25, cola = cabeza - .2;
@@ -65,14 +67,17 @@
   function pedir() { if (!cuadro && aLaVista) cuadro = requestAnimationFrame(paso); }
   function paso(t) {
     cuadro = 0;
-    if (avance < 1) {
+    if (manual) {
+      avance += (destino - avance) * .14;
+      if (Math.abs(destino - avance) < .002) avance = destino;
+    } else if (avance < 1) {
       if (!inicio) inicio = t - avance * DURACION;
       avance = Math.min(1, (t - inicio) / DURACION);
     }
     raton.fuerza += (raton.meta - raton.fuerza) * .09;
     if (raton.meta === 0 && raton.fuerza < .004) raton.fuerza = 0;
     dibujar(avance);
-    if (avance < 1 || raton.meta || raton.fuerza) pedir();
+    if ((manual ? avance !== destino : avance < 1) || raton.meta || raton.fuerza) pedir();
   }
   function medir() {
     var r = caja.getBoundingClientRect(), d = Math.min(window.matchMedia("(pointer:coarse)").matches ? 1.5 : 2, window.devicePixelRatio || 1);
@@ -91,12 +96,34 @@
   /* Empieza cuando la mayor parte se ve, se detiene fuera de la pantalla y vuelve a contarse al regresar */
   new IntersectionObserver(function (es) {
     var e = es[es.length - 1];
-    if (!e.isIntersecting) { aLaVista = false; cancelAnimationFrame(cuadro); cuadro = 0; inicio = 0; raton.meta = raton.fuerza = 0; if (avance >= 1) { avance = 0; document.querySelector(".pasos").classList.remove("recorre"); } return; }
+    if (!e.isIntersecting) { aLaVista = false; cancelAnimationFrame(cuadro); cuadro = 0; inicio = 0; raton.meta = raton.fuerza = 0; if (avance >= 1 && !manual) { avance = 0; document.querySelector(".pasos").classList.remove("recorre"); } return; }
     if (e.intersectionRatio < .6 || aLaVista) return;
     aLaVista = true; inicio = 0;
     document.querySelector(".pasos").classList.add("recorre");
     pedir();
   }, { threshold: [0, .6] }).observe(caja);
+
+  /* El visitante ordena las líneas: con el control, o tocando un paso */
+  var control = document.getElementById("orden"), pasos = document.querySelectorAll(".pasos li"), actual = -1;
+  alAvanzar = function (p) {
+    if (!manual) control.value = Math.round(p * 100);
+    control.style.setProperty("--v", (manual ? control.value : p * 100) + "%");
+    var n = p >= .985 ? 3 : p >= .66 ? 2 : p >= .33 ? 1 : 0;
+    if (n === actual) return;
+    actual = n;
+    Array.prototype.forEach.call(pasos, function (li, i) { li.classList.toggle("alcanzado", i <= n); li.classList.toggle("actual", i === n); });
+    control.setAttribute("aria-valuetext", "Paso " + (n + 1) + " de 4: " + pasos[n].querySelector("h3").textContent);
+  };
+  function ordenar(v) {
+    manual = true; destino = v; control.value = Math.round(v * 100);
+    document.querySelector(".pasos").classList.remove("recorre");
+    aLaVista = true; pedir();
+  }
+  control.addEventListener("input", function () { avance = control.value / 100; ordenar(avance); }); // al arrastrar, sin demora
+  Array.prototype.forEach.call(pasos, function (li, i) { li.addEventListener("click", function () { ordenar([0, .4, .72, 1][i]); }); });
+  document.getElementById("ordenar").hidden = false;
+  document.querySelector(".pasos").classList.add("tocables");
+  alAvanzar(avance);
 
   if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
     caja.addEventListener("pointermove", function (e) {

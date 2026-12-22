@@ -236,6 +236,8 @@ footer .lion svg{width:44px}
 }
 </style>
 <link rel="stylesheet" href="../assets/css/gestor-vidrio.css">
+<link rel="stylesheet" href="../assets/css/gestor-interactivo.css">
+<script src="../assets/js/gestor-interactivo.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -271,7 +273,7 @@ footer .lion svg{width:44px}
       <p class="lede rise">El Gestor de Facturas lee las facturas electrónicas de tu correo y las deja listas para World Office o SAP Business One.</p>
       <div class="ctas rise">
         <a class="btn btn-gold" href="#demo">Agenda una demo</a>
-        <a class="btn btn-line" href="#historia">Mira cómo funciona</a>
+        <a class="btn btn-line" href="#prueba">Pruébalo aquí</a>
       </div>
 
       <div class="gate rise" aria-label="Ejemplo: facturas que entran al Gestor y salen como cuentas contables">
@@ -350,6 +352,50 @@ footer .lion svg{width:44px}
     <div class="wrap"><p id="frase">Tu equipo deja de digitar facturas y empieza a revisarlas.</p></div>
   </section>
 
+  <section class="prueba" id="prueba" aria-labelledby="t-prueba">
+    <div class="wrap">
+      <div class="prueba-cabeza">
+        <h2 id="t-prueba">Pruébalo aquí.</h2>
+        <p>Elige una factura, léela y mira cómo queda el registro. Si cambias una cuenta, la recuerda.</p>
+      </div>
+      <noscript><p>Esta prueba necesita JavaScript.</p></noscript>
+      <div class="mesa" id="mesa" hidden>
+        <div class="elegir" id="elegir" role="group" aria-label="Facturas de ejemplo"></div>
+        <div class="hoja num" id="hoja" aria-label="Factura de ejemplo" role="group">
+          <div class="hoja-cabeza"><b id="h-proveedor"></b><span id="h-numero"></span></div>
+          <dl id="h-lineas"></dl>
+          <i class="escaner" aria-hidden="true"></i>
+        </div>
+        <button class="btn btn-gold leer" id="leer" type="button">Leer factura</button>
+        <div class="registro num" id="registro">
+          <div class="registro-cabeza"><h3>Registro contable</h3>
+            <div class="destinos" id="destinos" role="group" aria-label="Software contable"></div>
+          </div>
+          <p class="vacio" id="vacio">Aquí aparece el registro cuando leas la factura.</p>
+          <table id="r-tabla" hidden><caption class="oculto">Registro contable de la factura de ejemplo</caption>
+            <thead><tr><th scope="col">Cuenta</th><th scope="col">Débito</th><th scope="col">Crédito</th></tr></thead><tbody id="r-filas"></tbody></table>
+          <p class="aviso" id="aviso" role="status"></p>
+        </div>
+        <p class="sample">Datos ficticios. En la práctica, las cuentas y la retención dependen de cada empresa y de cada compra.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tiempo" id="tiempo" aria-labelledby="t-tiempo">
+    <div class="wrap" >
+      <div class="tiempo-panel">
+        <div class="tiempo-datos">
+          <h2 id="t-tiempo">¿Cuánto tiempo se te va digitando?</h2>
+          <div class="control"><label for="t-facturas">Facturas al mes</label><output id="o-facturas" for="t-facturas">300</output><input type="range" id="t-facturas" min="20" max="2000" step="10" value="300"></div>
+          <div class="control"><label for="t-minutos">Minutos para digitar cada una</label><output id="o-minutos" for="t-minutos">5</output><input type="range" id="t-minutos" min="1" max="15" step="1" value="5"></div>
+        </div>
+        <div class="tiempo-total" role="status">
+          <p><b id="t-horas">25</b> horas al mes</p>
+          <p id="t-jornadas">Son 3,1 jornadas de 8 horas dedicadas a digitar.</p>
+          <a class="btn btn-dark" href="#demo">Ver el Gestor en una demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="points" aria-labelledby="t-esencial">
     <h2 class="oculto" id="t-esencial">Lo esencial</h2>
     <div class="wrap grid">
