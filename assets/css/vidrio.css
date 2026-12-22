@@ -3,11 +3,11 @@
    Quitar este archivo devuelve el estilo anterior. Ver docs/DISENO.md */
 
 :root{
-  --vidrio:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.035));
-  --vidrio-borde:rgba(255,255,255,.14);
+  --vidrio:linear-gradient(150deg,rgba(255,255,255,.065),rgba(255,255,255,.012));
+  --vidrio-borde:rgba(255,255,255,.18);
   --vidrio-linea:rgba(255,255,255,.10);
   --vidrio-sombra:inset 0 1px 0 rgba(255,255,255,.12),0 28px 60px -28px rgba(0,0,0,.75);
-  --desenfoque:blur(22px) saturate(150%);
+  --desenfoque:blur(10px) saturate(165%);
   --gris-vidrio:#d0cdc2;
   --radio:22px;
   color-scheme:dark;
@@ -48,18 +48,18 @@ html{scroll-padding-top:100px}
 
 /* Botones */
 .boton{border-radius:999px}
-.boton-linea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.boton-linea{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .boton-oro{box-shadow:0 10px 30px -12px rgba(201,170,82,.7)}
 
 /* Cabecera flotante */
 .cabecera{padding:12px var(--borde) 0}
 .cabecera,.cabecera.fija{background:none;border:0}
-.cabecera .marco,.cabecera.fija .marco{max-width:1360px;padding:8px 8px 8px 22px;border-radius:999px}
-.cabecera.fija .marco{background:linear-gradient(150deg,rgba(28,27,23,.72),rgba(12,12,10,.6))}
+.cabecera .marco,.cabecera.fija .marco{max-width:1360px;padding:8px 8px 8px 22px;border-radius:999px;-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%)}
+.cabecera.fija .marco{background:linear-gradient(150deg,rgba(28,27,23,.42),rgba(12,12,10,.3))}
 @media (max-width:960px){.cabecera .marco,.cabecera.fija .marco{padding-right:14px}}
 @media (max-width:620px){.cabecera{padding:8px 10px 0}.cabecera .marco,.cabecera.fija .marco{padding:6px 12px 6px 16px}}
 
-.menu-movil{background:rgba(8,8,7,.72);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%)}
+.menu-movil{background:rgba(8,8,7,.55);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%)}
 .menu-movil nav a{border-color:var(--vidrio-linea)}
 
 /* Nosotros */
@@ -92,15 +92,15 @@ html{scroll-padding-top:100px}
 .canales li:last-child a{border-bottom:0}
 .canales span{color:var(--gris-vidrio)}
 .canales b{background-image:linear-gradient(var(--oro),var(--oro))}
-.conversacion{background:linear-gradient(160deg,rgba(32,30,25,.66),rgba(12,12,10,.58));border-radius:28px}
+.conversacion{background:linear-gradient(160deg,rgba(32,30,25,.34),rgba(12,12,10,.26));border-radius:28px}
 @media (max-width:620px){.conversacion{border-radius:var(--radio);margin-inline:0;margin-bottom:var(--borde)}}
 .avance-linea{border-radius:2px;background:var(--vidrio-linea)}
 .opciones label,.reunion{border-color:var(--vidrio-linea)}
-.campo input,.campo select,.campo textarea{border-color:rgba(255,255,255,.24);border-radius:12px;background:rgba(8,8,7,.55)}
+.campo input,.campo select,.campo textarea{border-color:rgba(255,255,255,.24);border-radius:12px;background:rgba(8,8,7,.32)}
 
 /* Pie y barra del celular */
 .pie{background:rgba(8,8,7,.6);border-top:1px solid var(--vidrio-linea)}
-.barra-movil{border-width:1px 0 0;background:linear-gradient(150deg,rgba(28,27,23,.74),rgba(12,12,10,.66))}
+.barra-movil{border-width:1px 0 0;background:linear-gradient(150deg,rgba(28,27,23,.46),rgba(12,12,10,.36))}
 
 /* Sin soporte de desenfoque, o si el visitante pide menos transparencia: paneles sólidos */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
