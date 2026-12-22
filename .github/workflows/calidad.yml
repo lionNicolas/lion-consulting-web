@@ -37,8 +37,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { equipo: iphone-safari, motor: webkit }
-          - { equipo: escritorio-firefox, motor: firefox }
+          - { equipo: iphone-safari, motor: webkit, parte: 1/2 }
+          - { equipo: iphone-safari, motor: webkit, parte: 2/2 }
+          - { equipo: escritorio-firefox, motor: firefox, parte: 1/1 }
     timeout-minutes: 20
     defaults: { run: { working-directory: tests } }
     steps:
@@ -47,10 +48,10 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps ${{ matrix.motor }}
-      - run: npx playwright test -g "valida campos|analítica no|permite volver|constancia|editado|doble toque|toques en pantalla|fuente que llega|moviéndose|justo después" --repeat-each=8 --workers=4 --project=${{ matrix.equipo }}
+      - run: npx playwright test -g "valida campos|analítica no|permite volver|constancia|editado|doble toque|toques en pantalla|fuente que llega|moviéndose|justo después" --repeat-each=8 --workers=4 --project=${{ matrix.equipo }} --shard=${{ matrix.parte }}
       - uses: actions/upload-artifact@v4
         if: failure()
-        with: { name: "evidencia-estabilidad-${{ matrix.equipo }}", path: tests/test-results, if-no-files-found: ignore }
+        with: { name: "evidencia-estabilidad-${{ strategy.job-index }}", path: tests/test-results, if-no-files-found: ignore }
 
   lighthouse:
     runs-on: ubuntu-24.04

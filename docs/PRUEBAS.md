@@ -45,7 +45,7 @@ npx playwright test
 
 **Qué no está demostrado.** De las tres fallas históricas, dos coinciden con el primer mecanismo. La tercera (un clic en «Continuar» apenas abierta la página, en WebKit) ocurrió con el desplazamiento suave desactivado y no se reprodujo en 170 repeticiones. Hay una explicación probable: al abrir con `#conversacion`, WebKit puede devolver la página al ancla y deshacer el desplazamiento que hace la herramienta de pruebas. Se observó dos veces en otra prueba, con el botón fuera de la pantalla; esa prueba se corrigió. No se puede afirmar que fuera lo mismo.
 
-Las pruebas se reparten en tres partes simultáneas y la estabilidad en dos (una por navegador): son las mismas, en menos tiempo.
+Las pruebas se reparten en tres partes simultáneas y la estabilidad en tres (dos de Safari y una de Firefox): son las mismas, en menos tiempo.
 
 **Cómo se vigila.** No hay reintentos. El trabajo `estabilidad` repite ocho veces estos recorridos en WebKit y Firefox en cada Pull Request. Si algo falla, quedan la traza, la captura y la secuencia de eventos, sin lo escrito por el visitante. Falta confirmarlo en equipos físicos: [protocolo](PROTOCOLO-CELULARES.md).
 

@@ -108,3 +108,9 @@ footer{background:rgba(8,8,7,.6);border-top:1px solid var(--line)}
   table{min-width:0;font-size:.76rem}
   td{padding-inline:3px}
 }
+/* Celulares y tabletas: sin grabado, máscara ni sombra interior detrás del formulario (ver vidrio.css) */
+@media (max-width:860px){
+  .cta::after{display:none}
+  .cta::before{-webkit-mask-image:none;mask-image:none}
+  form{box-shadow:none;border-top-color:rgba(255,255,255,.5)}
+}
