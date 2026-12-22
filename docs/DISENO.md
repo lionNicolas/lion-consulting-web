@@ -24,6 +24,16 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 
 `.boton` (`-oro` principal, `-linea` secundario), `.texto` (acción menor), `.frases` (necesidades), `.canales` (contactos), `.opciones`, `.campo` y `.marcar` (formulario), `.estado` (seguimiento del envío).
 
+## Estilo vidrio (borrador, rama `feature/lion-glassmorphism`)
+
+`assets/css/vidrio.css` se carga después de `sitio.css` y cambia solo la apariencia. Quitar esa línea de `index.html` devuelve el estilo anterior.
+
+- **Fondo:** todas las secciones son oscuras, con luces difusas en dorado, bronce y verde. Son degradados fijos, sin animación ni filtros, para no costar rendimiento.
+- **Paneles:** cabecera flotante, valores, frases, pasos, frentes, canales, conversación y barra del celular. Llevan fondo translúcido, desenfoque (`backdrop-filter`), borde claro de 1 px, brillo superior y sombra. Esquinas de 22 px; botones en forma de píldora.
+- **Texto:** el gris sobre vidrio es `#d0cdc2`, más claro que el de base, para conservar el contraste sobre las luces.
+- **Respaldo:** sin soporte de desenfoque, o con `prefers-reduced-transparency`, los paneles son sólidos (`#1a1916`).
+- **Gestor de Facturas:** conserva su estilo claro.
+
 ## Movimiento
 
 | Elemento | Comportamiento |

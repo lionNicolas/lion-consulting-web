@@ -1,0 +1,111 @@
+/* Estilo vidrio (glassmorphism). Se carga después de sitio.css y solo cambia la apariencia:
+   paneles translúcidos con desenfoque sobre fondos oscuros con luces doradas, bronce y verde.
+   Quitar este archivo devuelve el estilo anterior. Ver docs/DISENO.md */
+
+:root{
+  --vidrio:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.035));
+  --vidrio-borde:rgba(255,255,255,.14);
+  --vidrio-linea:rgba(255,255,255,.10);
+  --vidrio-sombra:inset 0 1px 0 rgba(255,255,255,.12),0 28px 60px -28px rgba(0,0,0,.75);
+  --desenfoque:blur(22px) saturate(150%);
+  --gris-vidrio:#d0cdc2;
+  --radio:22px;
+  color-scheme:dark;
+}
+html{scroll-padding-top:100px}
+
+/* Paneles de vidrio */
+.valores>div,.frases,.pasos li,.frentes li,.canales,.conversacion,.cabecera .marco,.barra-movil{
+  background:var(--vidrio);
+  border:1px solid var(--vidrio-borde);
+  box-shadow:var(--vidrio-sombra);
+  -webkit-backdrop-filter:var(--desenfoque);
+  backdrop-filter:var(--desenfoque);
+}
+
+/* Luces de fondo: degradados fijos (sin animación ni filtros, para no costar rendimiento) */
+.nosotros,.necesidades,.enfoque,.contacto{position:relative;isolation:isolate;background:transparent;color:#fff}
+.nosotros::before,.necesidades::before,.enfoque::before,.contacto::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.nosotros::before{background:
+  radial-gradient(circle 38rem at 88% 12%,rgba(201,170,82,.30),transparent 70%),
+  radial-gradient(circle 30rem at 46% 92%,rgba(150,100,42,.34),transparent 70%),
+  radial-gradient(circle 34rem at 6% 88%,rgba(46,74,58,.62),transparent 70%)}
+.necesidades::before{background:
+  radial-gradient(circle 36rem at 8% 18%,rgba(150,100,42,.34),transparent 70%),
+  radial-gradient(circle 30rem at 62% 34%,rgba(46,74,58,.60),transparent 70%),
+  radial-gradient(circle 40rem at 92% 78%,rgba(201,170,82,.24),transparent 70%)}
+.enfoque::before{background:
+  radial-gradient(circle 34rem at 14% 34%,rgba(46,74,58,.58),transparent 70%),
+  radial-gradient(circle 30rem at 78% 40%,rgba(150,100,42,.28),transparent 70%),
+  radial-gradient(circle 36rem at 90% 82%,rgba(140,58,34,.38),transparent 70%)}
+.contacto::before{background:
+  radial-gradient(circle 34rem at 14% 22%,rgba(201,170,82,.22),transparent 70%),
+  radial-gradient(circle 40rem at 82% 62%,rgba(46,74,58,.55),transparent 70%)}
+
+/* Textos sobre fondo oscuro */
+.valores p,.titular p,.directo>p,.enfoque p,.frentes p,.cabeza-digital p:last-child{color:var(--gris-vidrio)}
+.nosotros :focus-visible,.necesidades :focus-visible,.directo :focus-visible{outline-color:var(--oro)}
+
+/* Botones */
+.boton{border-radius:999px}
+.boton-linea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.boton-oro{box-shadow:0 10px 30px -12px rgba(201,170,82,.7)}
+
+/* Cabecera flotante */
+.cabecera{padding:12px var(--borde) 0}
+.cabecera,.cabecera.fija{background:none;border:0}
+.cabecera .marco,.cabecera.fija .marco{max-width:1360px;padding:8px 8px 8px 22px;border-radius:999px}
+.cabecera.fija .marco{background:linear-gradient(150deg,rgba(28,27,23,.72),rgba(12,12,10,.6))}
+@media (max-width:960px){.cabecera .marco,.cabecera.fija .marco{padding-right:14px}}
+@media (max-width:620px){.cabecera{padding:8px 10px 0}.cabecera .marco,.cabecera.fija .marco{padding:6px 12px 6px 16px}}
+
+.menu-movil{background:rgba(8,8,7,.72);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%)}
+.menu-movil nav a{border-color:var(--vidrio-linea)}
+
+/* Nosotros */
+.valores{gap:clamp(16px,2vw,28px)}
+.valores>div{padding:clamp(26px,3vw,40px);border-radius:var(--radio)}
+
+/* Necesidades */
+.frases{border-radius:var(--radio);overflow:hidden}
+.frases a{padding-inline:clamp(20px,3vw,40px);border-color:var(--vidrio-linea)}
+.frases li:first-child a{border-top:0}
+.frases li:last-child a{border-bottom:0}
+.frases a::before{background:var(--oro)}
+.frases a::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14'%3E%3Cpath d='M0 7h28M22 1l6 6-6 6' fill='none' stroke='%23c9aa52' stroke-width='1.5'/%3E%3C/svg%3E")}
+@media (hover:hover){
+  .frases:hover a{color:#a9a69b}
+  .frases a:hover{color:#fff;background:rgba(255,255,255,.05);padding-left:calc(clamp(20px,3vw,40px) + 12px)}
+}
+
+/* Enfoque */
+.pasos{gap:clamp(14px,1.8vw,24px)}
+.pasos li{padding:clamp(22px,2.4vw,32px);border-radius:var(--radio)}
+.enfoque .digital{border-color:var(--vidrio-linea)}
+.frentes{display:grid;gap:16px}
+.frentes li,.frentes li:last-child{padding:clamp(22px,2.6vw,34px);border-radius:var(--radio)}
+
+/* Contacto */
+.canales{padding-inline:clamp(18px,2.4vw,28px);border-radius:var(--radio)}
+.canales a{border-color:var(--vidrio-linea)}
+.canales li:first-child a{border-top:0}
+.canales li:last-child a{border-bottom:0}
+.canales span{color:var(--gris-vidrio)}
+.canales b{background-image:linear-gradient(var(--oro),var(--oro))}
+.conversacion{background:linear-gradient(160deg,rgba(32,30,25,.66),rgba(12,12,10,.58));border-radius:28px}
+@media (max-width:620px){.conversacion{border-radius:var(--radio);margin-inline:0;margin-bottom:var(--borde)}}
+.avance-linea{border-radius:2px;background:var(--vidrio-linea)}
+.opciones label,.reunion{border-color:var(--vidrio-linea)}
+.campo input,.campo select,.campo textarea{border-color:rgba(255,255,255,.24);border-radius:12px;background:rgba(8,8,7,.55)}
+
+/* Pie y barra del celular */
+.pie{background:rgba(8,8,7,.6);border-top:1px solid var(--vidrio-linea)}
+.barra-movil{border-width:1px 0 0;background:linear-gradient(150deg,rgba(28,27,23,.74),rgba(12,12,10,.66))}
+
+/* Sin soporte de desenfoque, o si el visitante pide menos transparencia: paneles sólidos */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .valores>div,.frases,.pasos li,.frentes li,.canales,.conversacion,.cabecera .marco,.barra-movil,.menu-movil{background:#1a1916}
+}
+@media (prefers-reduced-transparency:reduce){
+  .valores>div,.frases,.pasos li,.frentes li,.canales,.conversacion,.cabecera .marco,.barra-movil,.menu-movil{background:#1a1916;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
