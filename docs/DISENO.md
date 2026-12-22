@@ -28,7 +28,7 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 
 `assets/css/vidrio.css` se carga después de `sitio.css` y cambia solo la apariencia. Quitar esa línea de `index.html` devuelve el estilo anterior.
 
-- **Fondo:** todas las secciones son oscuras, con luces difusas en dorado, bronce y verde. Son degradados fijos, sin animación ni filtros, para no costar rendimiento.
+- **Fondo:** todas las secciones son oscuras, con luces difusas en dorado, dorado oscuro y blanco suave (solo colores de Lion). Son degradados fijos, sin animación ni filtros, para no costar rendimiento.
 - **Paneles:** cabecera flotante, valores, frases, pasos, frentes, canales, conversación y barra del celular. Llevan fondo translúcido, desenfoque (`backdrop-filter`), borde claro de 1 px, brillo superior y sombra. Esquinas de 22 px; botones en forma de píldora.
 - **Texto:** el gris sobre vidrio es `#d0cdc2`, más claro que el de base, para conservar el contraste sobre las luces.
 - **Respaldo:** sin soporte de desenfoque, o con `prefers-reduced-transparency`, los paneles son sólidos (`#1a1916`).

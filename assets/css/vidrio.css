@@ -23,24 +23,25 @@ html{scroll-padding-top:100px}
   backdrop-filter:var(--desenfoque);
 }
 
-/* Luces de fondo: degradados fijos (sin animación ni filtros, para no costar rendimiento) */
+/* Luces de fondo en los colores de Lion: dorado, dorado oscuro y blanco suave.
+   Son degradados fijos (sin animación ni filtros, para no costar rendimiento) */
 .nosotros,.necesidades,.enfoque,.contacto{position:relative;isolation:isolate;background:transparent;color:#fff}
 .nosotros::before,.necesidades::before,.enfoque::before,.contacto::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .nosotros::before{background:
   radial-gradient(circle 38rem at 88% 12%,rgba(201,170,82,.30),transparent 70%),
-  radial-gradient(circle 30rem at 46% 92%,rgba(150,100,42,.34),transparent 70%),
-  radial-gradient(circle 34rem at 6% 88%,rgba(46,74,58,.62),transparent 70%)}
+  radial-gradient(circle 30rem at 46% 92%,rgba(124,100,24,.42),transparent 70%),
+  radial-gradient(circle 34rem at 6% 88%,rgba(246,245,241,.10),transparent 70%)}
 .necesidades::before{background:
-  radial-gradient(circle 36rem at 8% 18%,rgba(150,100,42,.34),transparent 70%),
-  radial-gradient(circle 30rem at 62% 34%,rgba(46,74,58,.60),transparent 70%),
+  radial-gradient(circle 36rem at 8% 18%,rgba(124,100,24,.40),transparent 70%),
+  radial-gradient(circle 30rem at 62% 34%,rgba(246,245,241,.09),transparent 70%),
   radial-gradient(circle 40rem at 92% 78%,rgba(201,170,82,.24),transparent 70%)}
 .enfoque::before{background:
-  radial-gradient(circle 34rem at 14% 34%,rgba(46,74,58,.58),transparent 70%),
-  radial-gradient(circle 30rem at 78% 40%,rgba(150,100,42,.28),transparent 70%),
-  radial-gradient(circle 36rem at 90% 82%,rgba(140,58,34,.38),transparent 70%)}
+  radial-gradient(circle 34rem at 14% 34%,rgba(246,245,241,.08),transparent 70%),
+  radial-gradient(circle 30rem at 78% 40%,rgba(201,170,82,.20),transparent 70%),
+  radial-gradient(circle 36rem at 90% 82%,rgba(124,100,24,.44),transparent 70%)}
 .contacto::before{background:
   radial-gradient(circle 34rem at 14% 22%,rgba(201,170,82,.22),transparent 70%),
-  radial-gradient(circle 40rem at 82% 62%,rgba(46,74,58,.55),transparent 70%)}
+  radial-gradient(circle 40rem at 82% 62%,rgba(246,245,241,.09),transparent 70%)}
 
 /* Textos sobre fondo oscuro */
 .valores p,.titular p,.directo>p,.enfoque p,.frentes p,.cabeza-digital p:last-child{color:var(--gris-vidrio)}
