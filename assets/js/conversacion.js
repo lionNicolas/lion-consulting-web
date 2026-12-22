@@ -22,7 +22,7 @@
   function respuestas() {
     return {
       necesidad: elegido("necesidad"), detalle: $("detalle").value, empresa: $("empresa").value, tipo: $("tipo").value,
-      situacion: $("situacion").value, nombre: $("nombre").value, medio: elegido("medio"), telefono: $("telefono").value,
+      situacion: $("situacion").value, medio: elegido("medio"), telefono: $("telefono").value,
       correo: $("correo").value, reunion: $("reunion").checked, modalidad: elegido("modalidad"), fecha: $("fecha").value, franja: $("franja").value, autorizadoEl: autorizadoEl
     };
   }
@@ -48,7 +48,6 @@
     if (paso === 1) revisar("detalle", excede("detalle"));
     if (paso === 2) revisar("situacion", excede("situacion"));
     if (paso === 3) {
-      revisar("nombre", !msj.limpiar(r.nombre));
       revisar("telefono", r.medio !== "correo" && !msj.telefonoValido(r.telefono));
       revisar("correo", r.medio === "correo" && !msj.correoValido(r.correo));
       revisar("fecha", r.reunion && ($("fecha").validity.badInput || (!!r.fecha && r.fecha < msj.manana())));

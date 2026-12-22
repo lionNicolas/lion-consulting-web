@@ -15,7 +15,6 @@ test("capturas", async ({ page }, info) => {
   await page.goto("/#conversacion");
   await page.locator("input[value=organizacion]").check();
   for (let i = 0; i < 2; i++) { await page.waitForTimeout(500); await page.locator("#siguiente").click(); }
-  await page.getByLabel("Su nombre").fill("Persona de Prueba");
   await page.getByLabel("Número telefónico").fill("300 000 0000");
   await page.waitForTimeout(900);
   await page.locator("#conversacion").screenshot({ path: n("autorizacion") });
