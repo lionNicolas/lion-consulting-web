@@ -71,3 +71,41 @@ test("lo nuevo es accesible y no desborda", async ({ page }) => {
   await page.getByText("Qué abarca").click();
   await axe(page, "#nosotros");
 });
+
+test("la ventana de la portada no tapa el mensaje y se abre al bajar", async ({ page }) => {
+  const margenes = () => page.evaluate(() => {
+    const v = document.querySelector(".ventana"), s = document.createElement("div");
+    // Se convierte clip-path en un rectángulo real para comparar con el texto
+    const [a, d, b, i] = ((p) => [p[0], p[1] ?? p[0], p[2] ?? p[0], p[3] ?? p[1] ?? p[0]])(
+      getComputedStyle(v).clipPath.replace(/^inset\(|\)$/g, "").split(" round ")[0].match(/calc\([^)]*\)|\S+/g));
+    s.style.cssText = `position:absolute;visibility:hidden;top:${a};right:${d};bottom:${b};left:${i}`;
+    v.append(s);
+    const r = s.getBoundingClientRect();
+    s.remove();
+    return { arriba: r.top, abajo: r.bottom, izquierda: r.left, derecha: r.right, area: (r.width * r.height) / (innerWidth * innerHeight) };
+  });
+  await page.goto("/");
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [768, 1024], [1024, 768], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await expect.poll(async () => {
+      const v = await margenes();
+      return page.locator(".mensaje h1, .mensaje .entrada, .mensaje .acciones>*").evaluateAll((es, v) => es.every((e) => {
+        const g = document.createRange(); g.selectNodeContents(e);
+        return [...g.getClientRects()].every((r) => r.right <= v.izquierda || r.left >= v.derecha || r.bottom <= v.arriba || r.top >= v.abajo);
+      }), v);
+    }, { message: `${width}x${height}` }).toBe(true);
+  }
+  const fija = await page.evaluate(() => CSS.supports("animation-timeline:view()") && matchMedia("(prefers-reduced-motion:no-preference)").matches);
+  if (!fija) return;
+  await page.evaluate(() => scrollTo({ top: innerHeight * 0.9, behavior: "instant" }));
+  await expect.poll(async () => (await margenes()).area).toBeGreaterThan(0.99);
+});
+
+test("el contraste se mantiene en ambas páginas", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const z of [".cabecera", ".telon .marco", "#nosotros", ".necesidades", "#enfoque", "#contacto", ".pie"]) await axe(page, z);
+  await page.goto("/gestor/");
+  for (const z of ["header", "main", "footer"]) await axe(page, z);
+});

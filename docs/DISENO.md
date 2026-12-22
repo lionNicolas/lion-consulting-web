@@ -37,7 +37,9 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 
 ## Remodelación: tres colores por sección (22-12-2026)
 
-`assets/css/paleta.css` se carga de última y reparte negro, blanco y dorado: portada negra, Nosotros en blanco, franja dorada, Necesidades y Enfoque en negro con cristal, Transformación digital en un panel dorado y Contacto en blanco con el formulario negro. Quitarla devuelve el estilo vidrio negro.
+`assets/css/paleta.css` se carga de última y reparte blanco, negro y dorado: portada blanca con una ventana negra, Nosotros en negro, franja dorada, Necesidades y Enfoque en blanco, Transformación digital en un panel negro con tarjetas doradas, Contacto en negro con el formulario blanco y pie blanco. El botón principal es negro con letra dorada sobre blanco, y dorado sobre negro. En el Gestor, `assets/css/gestor-claro.css` hace lo mismo: base blanca, piezas negras y dorado como acento.
+
+**Revelado con `clip-path`.** Se usa donde una pieza negra aparece sobre blanco: la ventana de la portada crece hasta llenar la pantalla y se une con Nosotros; el panel digital y Contacto se abren al entrar; en el Gestor, la calculadora y Seguridad. Lo maneja el navegador con `animation-timeline`, sin JavaScript. Sin soporte, con movimiento reducido o en pantallas de menos de 600 px de alto, la ventana queda quieta. Las secciones que contienen un revelado usan `overflow:clip`: con `hidden`, la animación mediría contra la sección y no contra la pantalla.
 
 ## Interacción
 

@@ -46,8 +46,8 @@
     var frente = p * 1.5, color = c.createLinearGradient(0, 0, ancho, 0);
     // Detrás del frente, dorado pleno; delante, dorado apagado
     var a = Math.min(1, Math.max(0, frente - .3)), b = Math.min(1, frente);
-    color.addColorStop(0, "rgba(201,170,82,.8)"); color.addColorStop(a, "rgba(201,170,82,.95)");
-    color.addColorStop(b, p >= 1 ? "rgba(201,170,82,.95)" : "rgba(201,170,82,.38)"); color.addColorStop(1, p >= 1 ? "rgba(201,170,82,.95)" : "rgba(201,170,82,.38)");
+    color.addColorStop(0, "rgba(128,98,20,.8)"); color.addColorStop(a, "rgba(128,98,20,.95)");
+    color.addColorStop(b, p >= 1 ? "rgba(128,98,20,.95)" : "rgba(128,98,20,.38)"); color.addColorStop(1, p >= 1 ? "rgba(128,98,20,.95)" : "rgba(128,98,20,.38)");
     c.globalAlpha = manual ? 1 : suave(p / .12);
     c.lineWidth = 1.1; c.strokeStyle = color;
     hebras.forEach(function (h) { trazar(h, p, 0, 1); });
@@ -58,7 +58,7 @@
       var cabeza = (p - h.luz) / (1 - h.luz) * 1.25, cola = cabeza - .2;
       if (cabeza <= 0 || cola >= 1) return;
       var g = c.createLinearGradient(cola * ancho, 0, cabeza * ancho, 0);
-      g.addColorStop(0, "rgba(255,244,208,0)"); g.addColorStop(.85, "rgba(255,244,208,.95)"); g.addColorStop(1, "rgba(255,244,208,0)");
+      g.addColorStop(0, "rgba(20,20,18,0)"); g.addColorStop(.85, "rgba(20,20,18,.95)"); g.addColorStop(1, "rgba(20,20,18,0)");
       c.strokeStyle = g;
       trazar(h, p, Math.max(0, cola), Math.min(1, cabeza));
     });

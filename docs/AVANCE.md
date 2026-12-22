@@ -47,3 +47,4 @@ Léase primero al retomar el proyecto.
 - **2026-12-22, noche.** El Gestor de Facturas pasa al estilo vidrio, sin cambios en su funcionamiento.
 - **2026-12-22, noche.** Publicado el Gestor con vidrio (Pull Request 6). La firma lo probó en celular y reportó que se trababa: versión liviana para celulares y tabletas.
 - **2026-12-22, noche.** Remodelación en negro, blanco y dorado e interacción en ambas páginas (rama `feature/remodelacion`, sin publicar). Pendiente: que la firma valide las cuentas y la retención del ejemplo del Gestor.
+- **2026-12-22, noche.** Colores invertidos (base blanca, piezas negras) y revelado con `clip-path` en ambas páginas (rama `feature/colores-invertidos`, sin publicar).
