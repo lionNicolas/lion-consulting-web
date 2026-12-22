@@ -85,7 +85,7 @@ test("la ventana de la portada no tapa el mensaje y se abre al bajar", async ({ 
     return { arriba: r.top, abajo: r.bottom, izquierda: r.left, derecha: r.right, area: (r.width * r.height) / (innerWidth * innerHeight) };
   });
   await page.goto("/");
-  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [768, 1024], [1024, 768], [1440, 900]]) {
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [768, 1024], [821, 700], [844, 390], [1024, 768], [1180, 820], [1440, 900], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await expect.poll(async () => {
