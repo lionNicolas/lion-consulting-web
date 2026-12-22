@@ -18,13 +18,13 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 
 - **Tipografía:** Bricolage Grotesque 400 en titulares y Hanken Grotesk en textos. Escala `--t-xl`, `--t-l`, `--t-m`, `--t-s`.
 - **Espacio:** `--aire` entre secciones y `--borde` a los lados. Ambos se adaptan al ancho.
-- **Forma:** esquinas de 3 px, filetes de 1 px, sin sombras ni tarjetas.
+- **Forma:** la define el estilo vidrio (abajo): paneles con esquinas de 22 px y botones en píldora. `sitio.css` conserva la versión anterior, de esquinas de 3 px y sin tarjetas.
 
 ## Componentes
 
 `.boton` (`-oro` principal, `-linea` secundario), `.texto` (acción menor), `.frases` (necesidades), `.canales` (contactos), `.opciones`, `.campo` y `.marcar` (formulario), `.estado` (seguimiento del envío).
 
-## Estilo vidrio (borrador, rama `feature/lion-glassmorphism`)
+## Estilo vidrio (glassmorphism), estilo principal desde el 22-12-2026
 
 `assets/css/vidrio.css` se carga después de `sitio.css` y cambia solo la apariencia. Quitar esa línea de `index.html` devuelve el estilo anterior.
 
