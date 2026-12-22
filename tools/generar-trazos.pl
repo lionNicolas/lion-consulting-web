@@ -36,6 +36,18 @@ sub capa {
 capa('assets/images/guilloche-exterior.svg', [405, 82, 9, 14, .62], [405, 34, 18, 5, .5]);
 capa('assets/images/guilloche-interior.svg', [248, 74, 7, 12, .78], [212, 22, 14, 6, .6]);
 
+# Versión para celulares: la mitad de los trazos, con la transparencia ya incluida en la línea.
+# Así el teléfono no necesita opacidad por capas ni máscaras.
+sub liviana {
+  my ($file, $R, $A, $n, $copias, $op) = @_;
+  my $d = roseta($R, $A, $n);
+  my $t = join '', map { sprintf '<use href="#b" transform="rotate(%.3f)"/>', $_ * 360 / $n / $copias } 0 .. $copias - 1;
+  open my $f, '>', $file or die $!;
+  print $f qq{<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" width="1000" height="1000"><defs><path id="b" d="$d"/></defs><g fill="none" stroke="#c9aa52" stroke-opacity="$op" stroke-width="1">$t</g></svg>\n};
+  close $f;
+}
+liviana('assets/images/guilloche-liviano.svg', 405, 82, 9, 8, .26);
+
 # Banda: hebras que empiezan enredadas y terminan paralelas.
 srand 7;
 my ($W, $H, $N, $P) = (1200, 240, 13, 18); my $g = '';

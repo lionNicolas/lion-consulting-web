@@ -75,7 +75,7 @@
     if (avance < 1 || raton.meta || raton.fuerza) pedir();
   }
   function medir() {
-    var r = caja.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    var r = caja.getBoundingClientRect(), d = Math.min(window.matchMedia("(pointer:coarse)").matches ? 1.5 : 2, window.devicePixelRatio || 1);
     if (!r.width || (Math.round(r.width) === ancho && Math.round(r.height) === alto)) return;
     ancho = Math.round(r.width); alto = Math.round(r.height);
     lienzo.width = ancho * d; lienzo.height = alto * d;
