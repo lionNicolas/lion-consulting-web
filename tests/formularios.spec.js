@@ -69,9 +69,11 @@ test.describe("Gestor: autorización", () => {
     const t = await page.locator("body").innerText();
     const nits = t.match(/\d{3}\.\d{3}\.\d{3}-\d/g);
     expect(new Set(nits)).toEqual(new Set(["000.000.000-0"]));
-    for (const x of await page.locator(".inv b").allTextContents()) expect(x).toMatch(/^Proveedor Demo/);
-    for (const x of await page.locator(".inv span").allTextContents()) expect(x).toMatch(/^DEMO-/);
+    for (const x of await page.locator(".inv b").allTextContents()) expect(x).toMatch(/^Proveedor (Uno|Dos|Tres|Cuatro|Cinco)$/);
+    for (const x of await page.locator(".inv span").allTextContents()) expect(x).toMatch(/^FV-00\d/);
     expect(t).toContain("son ficticios");
+    // «Demo» queda solo para pedir la reunión de demostración
+    expect(t).not.toMatch(/DEMO|Demo (Uno|Dos)|Demostración/);
   });
 });
 

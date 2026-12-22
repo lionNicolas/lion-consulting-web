@@ -15,9 +15,9 @@
   /* Facturas de ejemplo: base, IVA del 19 % y retención del 2,5 % por compras */
   var CUENTAS = { "519530": "Útiles y papelería", "519525": "Aseo y cafetería", "514515": "Mantenimiento de equipo" };
   var FACTURAS = [
-    { proveedor: "Papelería Demo", numero: "DEMO-001", items: [["Resmas papel carta × 50", 1250000], ["Tóner impresora × 4", 840000]], cuenta: "519530" },
-    { proveedor: "Aseo Demo", numero: "DEMO-002", items: [["Insumos de aseo", 1100000], ["Café y azúcar", 500000]], cuenta: "519525" },
-    { proveedor: "Repuestos Demo", numero: "DEMO-003", items: [["Kit de mantenimiento", 2400000], ["Filtros × 8", 800000]], cuenta: "514515" }
+    { proveedor: "Papelería", numero: "FV-001", items: [["Resmas papel carta × 50", 1250000], ["Tóner impresora × 4", 840000]], cuenta: "519530" },
+    { proveedor: "Aseo", numero: "FV-002", items: [["Insumos de aseo", 1100000], ["Café y azúcar", 500000]], cuenta: "519525" },
+    { proveedor: "Repuestos", numero: "FV-003", items: [["Kit de mantenimiento", 2400000], ["Filtros × 8", 800000]], cuenta: "514515" }
   ];
   var DESTINOS = ["World Office", "SAP Business One", "Excel"];
   var actual = 0, destino = 0, leidas = {}, leyendo = null;

@@ -29,7 +29,7 @@ test("las tarjetas de Nosotros se abren de a una", async ({ page }) => {
 test("Gestor: la prueba lee, cuadra y recuerda la cuenta", async ({ page }) => {
   await page.goto("/gestor/");
   await expect(page.locator("#vacio")).toBeVisible();
-  for (const [nombre, total] of [["Papelería Demo", "2.487.100"], ["Aseo Demo", "1.904.000"], ["Repuestos Demo", "3.808.000"]]) {
+  for (const [nombre, total] of [["Papelería", "2.487.100"], ["Aseo", "1.904.000"], ["Repuestos", "3.808.000"]]) {
     await page.getByRole("button", { name: nombre }).click();
     await page.getByRole("button", { name: "Leer factura" }).click();
     await expect(page.locator("#aviso")).toHaveText("Cuadrado y listo para World Office.");
@@ -40,8 +40,8 @@ test("Gestor: la prueba lee, cuadra y recuerda la cuenta", async ({ page }) => {
   }
   await page.locator("#r-filas select").selectOption("519530");
   await expect(page.locator("#aviso")).toContainText("Aprendido");
-  await page.getByRole("button", { name: "Aseo Demo" }).click();
-  await page.getByRole("button", { name: "Repuestos Demo" }).click();
+  await page.getByRole("button", { name: "Aseo" }).click();
+  await page.getByRole("button", { name: "Repuestos" }).click();
   await expect(page.locator("#r-filas select")).toHaveValue("519530");
   await page.getByRole("button", { name: "SAP Business One" }).click();
   await expect(page.locator("#aviso")).toHaveText("Cuadrado y listo para SAP Business One.");
