@@ -32,7 +32,7 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 - **Paneles:** cristal limpio, no esmerilado: casi sin relleno ni desenfoque, con reflejo diagonal, borde claro y brillo superior. Solo la cabecera, el menú y la barra del celular desenfocan, porque el contenido pasa por debajo y el texto debe leerse. Esquinas de 22 px; botones en píldora.
 - **Texto:** el gris sobre vidrio es `#d0cdc2`, más claro que el de base, para conservar el contraste sobre las luces.
 - **Respaldo:** sin soporte de desenfoque, o con `prefers-reduced-transparency`, los paneles son sólidos (`#1a1916`).
-- **Gestor de Facturas:** conserva su estilo claro.
+- **Gestor de Facturas:** el mismo vidrio, en `assets/css/gestor-vidrio.css`. Conserva su propia tipografía condensada y sus animaciones. Quitar la línea que lo carga en `gestor/index.html` devuelve el estilo claro.
 
 ## Movimiento
 

@@ -1,0 +1,110 @@
+/* Estilo vidrio del Gestor de Facturas, igual al de la página principal (vidrio.css).
+   Se carga después de los estilos de gestor/index.html y solo cambia la apariencia.
+   Quitar este archivo devuelve el estilo claro anterior. Ver docs/DISENO.md */
+:root{
+  --paper:#080807;--paper-2:transparent;--surface:transparent;
+  --line:rgba(255,255,255,.14);--line-dark:rgba(255,255,255,.16);
+  --text:#fff;--muted:#d0cdc2;--on-black:#d0cdc2;--gold-text:#e2c675;--gold-soft:rgba(201,170,82,.2);
+  --vidrio:linear-gradient(115deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 16%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 82%,rgba(255,255,255,.06));
+  --vidrio-borde:rgba(255,255,255,.26);
+  --vidrio-sombra:inset 0 1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.12),0 18px 40px -24px rgba(0,0,0,.8);
+  --cristal:brightness(1.45) saturate(130%);
+  color-scheme:dark;
+}
+html{scroll-padding-top:90px}
+
+/* Paneles de vidrio */
+.top .wrap,.inv,.acc,.mail,.doc,.ledger,.point,.marks b,.pills span,form{
+  background:var(--vidrio);border:1px solid var(--vidrio-borde);box-shadow:var(--vidrio-sombra);
+  -webkit-backdrop-filter:var(--cristal);backdrop-filter:var(--cristal);
+}
+
+/* Luces y grabado de Lion detrás de los paneles */
+.hero,.story .pin,.points,.soft,.sec,.cta,.statement{position:relative;isolation:isolate}
+.live .story .pin{position:sticky}
+.hero,.story,.sec,.soft{background:transparent}
+.story{overflow-x:clip}
+.story .pin::before,.points::before,.soft::before,.sec::before,.cta::before,.points::after,.soft::after,.cta::after,.story .pin::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 140px,#000 calc(100% - 140px),transparent);mask-image:linear-gradient(transparent,#000 140px,#000 calc(100% - 140px),transparent)}
+.story .pin::before,.story .pin::after{inset:0 calc(50% - 50vw)}
+.points::after,.soft::after,.cta::after,.story .pin::after{opacity:.42;background:url("../images/guilloche-exterior.svg") no-repeat}
+.story .pin::before{background:radial-gradient(circle 34rem at 78% 40%,rgba(201,170,82,.24),transparent 70%),radial-gradient(circle 32rem at 8% 82%,rgba(246,245,241,.08),transparent 70%)}
+.story .pin::after{background-size:1000px 1000px;background-position:calc(100% + 180px) 50%}
+/* Secciones bajas: luces y grabado se extienden hacia las vecinas para no verse cortados */
+.points::before,.points::after,.soft::before,.soft::after{inset:-200px 0}
+.points,.soft,.sec{overflow:visible}
+.points::before{background:radial-gradient(circle 30rem at 20% 50%,rgba(124,100,24,.42),transparent 70%),radial-gradient(circle 30rem at 86% 40%,rgba(246,245,241,.09),transparent 70%)}
+.points::after{background-size:1000px 1000px;background-position:50% 40%}
+.soft::before{background:radial-gradient(circle 32rem at 80% 50%,rgba(201,170,82,.22),transparent 70%)}
+.soft::after{background-size:1100px 1100px;background-position:-300px 45%}
+.sec::before{background:radial-gradient(circle 30rem at 78% 50%,rgba(201,170,82,.24),transparent 70%),radial-gradient(circle 32rem at 6% 70%,rgba(246,245,241,.08),transparent 70%)}
+.cta::before{background:radial-gradient(circle 34rem at 14% 24%,rgba(201,170,82,.24),transparent 70%),radial-gradient(circle 38rem at 84% 66%,rgba(246,245,241,.09),transparent 70%)}
+.cta::after{background-size:1100px 1100px;background-position:calc(100% + 220px) 45%}
+
+/* Portada: el grabado gira despacio a la derecha del titular */
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;top:-140px;right:-160px;width:940px;height:940px;background:url("../images/guilloche-exterior.svg") center/contain no-repeat;opacity:.6;animation:gira 260s linear infinite}
+.hero::after{background-image:url("../images/guilloche-interior.svg");animation-direction:reverse;animation-duration:190s}
+@keyframes gira{to{transform:rotate(1turn)}}
+.gate{border-top-color:transparent}
+
+/* Barra superior flotante */
+.top{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px var(--gutter) 0;margin-bottom:-76px}
+.top .wrap{max-width:var(--wrap);padding:8px 8px 8px 20px;border-radius:999px;background:var(--vidrio),rgba(10,10,8,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hero .wrap{padding-top:calc(76px + clamp(48px,7vw,88px))}
+.live .story .pin{top:0;height:100vh;padding-top:88px}
+
+/* Demostración: la factura y el registro contable */
+.inv,.acc{color:#fff}
+.acc{border-color:rgba(201,170,82,.55)}
+.acc span,.inv span{color:var(--muted)}
+.mail,.doc,.ledger{border-radius:18px}
+.ledger{color:#fff;border-color:rgba(201,170,82,.6);background:var(--vidrio),rgba(201,170,82,.1)}
+.doc .r.t{border-top-color:var(--line)}
+.tbl{scrollbar-width:none}
+td{border-bottom-color:rgba(255,255,255,.12)}
+.chip.ok{background:rgba(120,200,155,.18);color:#a9e2c1}
+.gate-note,.sample{color:#b3b0a5}
+
+/* Tres hechos e integraciones */
+.points .grid{gap:clamp(16px,2vw,28px)}
+.point{padding:clamp(24px,2.6vw,36px);border-radius:22px;align-content:start}
+.marks{gap:14px;border-top:0;padding-top:0}
+.marks b{padding:.5em .8em;border-radius:22px;font-size:clamp(1.4rem,3.2vw,2.3rem)}
+.pills span{background:var(--vidrio)}
+
+/* Formulario */
+form{border-radius:28px}
+.field input,.field select{border-color:#8a867a;background:rgba(8,8,7,.36);color:#fff}
+.field select option{background:#131210;color:#fff}
+.field input::placeholder{color:#b3b0a5;opacity:1}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.field.err input{border-color:#f0a195}
+.field .msg,.consent-msg{color:#f0a195}
+.consent input{accent-color:var(--gold)}
+.consent input[aria-invalid=true]{outline-color:#f0a195}
+.btn-dark{background:var(--gold);color:var(--black)}
+.done .btn-dark{background:rgba(255,255,255,.05);border-color:var(--vidrio-borde);color:#fff}
+.done pre{background:rgba(8,8,7,.36)}
+@media (hover:hover) and (pointer:fine){.btn-dark:hover{background:var(--gold-hi)}.done .btn-dark:hover{background:rgba(255,255,255,.1)}}
+footer{background:rgba(8,8,7,.6);border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .hero::before,.hero::after{width:640px;height:640px;top:40px;right:-330px;opacity:.45}
+  .story .pin::after,.points::after,.soft::after,.cta::after{opacity:.3;background-size:760px 760px}
+  .top{padding:8px 10px 0;margin-bottom:-68px}
+  .top .wrap{padding:6px 6px 6px 14px}
+}
+
+/* Respaldo: paneles sólidos y sin giro cuando el visitante lo prefiere */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top .wrap,.inv,.acc,.mail,.doc,.ledger,.point,.marks b,.pills span,form{background:#1a1916}
+}
+@media (prefers-reduced-transparency:reduce){
+  .top .wrap,.inv,.acc,.mail,.doc,.ledger,.point,.marks b,.pills span,form{background:#1a1916;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none!important}}
+@media (max-width:560px){
+  .top .wrap{gap:8px}
+  .top .btn{padding:.75em 1em;font-size:.85rem;white-space:nowrap}
+  table{min-width:0;font-size:.76rem}
+  td{padding-inline:3px}
+}
