@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DESTINO="${1:-_sitio}"
 PUBLICOS=(
-  index.html robots.txt sitemap.xml CNAME .nojekyll
+  index.html favicon.ico robots.txt sitemap.xml CNAME .nojekyll
   config/sitio.js
   assets/css assets/js assets/images assets/brand assets/fonts
   gestor/index.html
