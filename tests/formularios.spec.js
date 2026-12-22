@@ -18,7 +18,6 @@ async function hastaRevision(page, { detalle = "", situacion = "" } = {}) {
   await pulsar(page, "Continuar");
   await page.getByLabel("¿Qué está pasando hoy?").fill(situacion);
   await pulsar(page, "Continuar");
-  await page.getByLabel("Su nombre").fill("Persona de Prueba");
   await page.getByLabel("Número telefónico").fill("300 000 0000");
   await page.getByLabel(/Autorizo a Lion/).check();
   await pulsar(page, "Revisar solicitud");
@@ -148,9 +147,8 @@ test("se completa con toques en pantalla", async ({ page, hasTouch }) => {
   await expect(page.locator("#p2")).toBeFocused();
   await page.waitForTimeout(400);
   await page.locator("#siguiente").tap();
-  await page.getByLabel("Su nombre").tap();
-  await page.getByLabel("Su nombre").fill("Persona de Prueba");
   await page.getByLabel("Llamada").tap();
+  await page.getByLabel("Número telefónico").tap();
   await page.getByLabel("Número telefónico").fill("3000000000");
   await page.locator("#autorizo").tap();
   await expect(page.locator("#autorizo")).toBeChecked();

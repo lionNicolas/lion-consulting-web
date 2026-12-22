@@ -39,7 +39,7 @@
   function componer(r) {
     var medios = { whatsapp: "WhatsApp", llamada: "llamada", correo: "correo" };
     var empresa = enLinea(r.empresa), detalle = limpiar(r.detalle), situacion = limpiar(r.situacion);
-    var l = ["Hola, soy " + enLinea(r.nombre) + (empresa ? ", de " + empresa : "") + ". Me gustaría conversar con Lion Consulting sobre nuestra empresa.", ""];
+    var l = [(empresa ? "Hola, les escribo de " + empresa + "." : "Hola.") + " Me gustaría conversar con Lion Consulting sobre nuestra empresa.", ""];
     l.push("Necesidad: " + textoNecesidad(r.necesidad));
     if (detalle) l.push("En mis palabras: " + detalle);
     if (r.tipo) l.push("Tipo de organización: " + r.tipo);

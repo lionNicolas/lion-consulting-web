@@ -2,7 +2,7 @@
 
 Tiempo estimado: 20 minutos por equipo. Use al menos un iPhone (Safari) y un Android (Chrome). Para abrir la página, siga «Ver la nueva página sin publicarla» en [DESPLIEGUE.md](DESPLIEGUE.md).
 
-**Antes de empezar.** Avise a Ivonny Patiño, a Edilberto León y a quien atienda el WhatsApp 310 457 5442: llegarán mensajes y llamadas reales. Use el nombre «PRUEBA» y datos inventados. No escriba información de clientes.
+**Antes de empezar.** Avise a Ivonny Patiño, a Edilberto León y a quien atienda el WhatsApp 310 457 5442: llegarán mensajes y llamadas reales. Escriba «PRUEBA» como nombre de la empresa y use datos inventados. No escriba información de clientes.
 
 Registre equipo, versión del sistema, navegador, fecha y quién probó. Marque cada fila con **Pasa**, **Falla** o **No aplica**. Si falla, tome captura y anote qué tocó justo antes.
 
@@ -31,7 +31,7 @@ Registre equipo, versión del sistema, navegador, fecha y quién probó. Marque 
 | C1 | Toque una frase de «¿Qué necesita hoy su empresa?» | Abre la conversación con esa necesidad |
 | C2 | Toque «Continuar» dos veces muy rápido | Avanza **un** solo paso |
 | C3 | Apenas cambie de paso, toque un campo o casilla | Responde al primer toque |
-| C4 | En el paso 3, toque «Revisar solicitud» sin llenar nada | Señala nombre, teléfono y autorización |
+| C4 | En el paso 3, toque «Revisar solicitud» sin llenar nada | Señala teléfono y autorización |
 | C5 | Complete, pida reunión y revise | El mensaje incluye la reunión como preferencia y la constancia de autorización |
 | C6 | Edite el texto, toque «Editar respuestas», cambie el teléfono y vuelva | Conserva su texto y ofrece el actualizado |
 | C7 | «Continuar en WhatsApp» | Abre WhatsApp; la página dice «pendiente de envío por usted» |

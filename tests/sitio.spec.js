@@ -27,9 +27,8 @@ async function hastaPaso3(page) {
   await pulsar(page, "Continuar");
   await expect(page.getByRole("heading", { name: "¿Cómo podemos contactarlo?" })).toBeFocused();
 }
-async function completar(page, nombre = "Ana Muñoz") {
+async function completar(page) {
   await hastaPaso3(page);
-  await page.getByLabel("Su nombre").fill(nombre);
   await page.getByLabel("Número telefónico").fill("300 123 4567");
   await page.getByLabel(/Autorizo a Lion/).check();
 }
@@ -103,12 +102,11 @@ test("valida campos vacíos, teléfono y correo", async ({ page }) => {
   await hastaPaso3(page);
   const revisar = { click: () => pulsar(page, "Revisar solicitud") };
   await revisar.click();
-  for (const id of ["nombre", "telefono", "autorizo"]) await expect(page.locator("#e-" + id)).toBeVisible();
-  await expect(page.getByLabel("Su nombre")).toBeFocused();
-  await page.getByLabel("Su nombre").fill("   ");
+  for (const id of ["telefono", "autorizo"]) await expect(page.locator("#e-" + id)).toBeVisible();
+  await expect(page.getByLabel("Su nombre")).toHaveCount(0);
+  await expect(page.getByLabel("Número telefónico")).toBeFocused();
   await page.getByLabel("Número telefónico").fill("12345");
   await revisar.click();
-  await expect(page.locator("#e-nombre")).toBeVisible();
   await expect(page.locator("#e-telefono")).toBeVisible();
   await page.getByLabel("Correo", { exact: true }).check();
   await page.getByLabel("Correo electrónico").fill("ana@empresa");
@@ -118,11 +116,15 @@ test("valida campos vacíos, teléfono y correo", async ({ page }) => {
 });
 
 test("arma el mensaje con caracteres especiales y no afirma recepción", async ({ page }) => {
-  const nombre = `Ñandú & "O'Neil" <b>50%</b> #1 🦁`;
-  await completar(page, nombre);
+  const empresa = `Ñandú & "O'Neil" <b>50%</b> #1 🦁`;
+  await completar(page);
+  await pulsar(page, "Volver");
+  await page.getByLabel("Nombre de la empresa").fill(empresa);
+  await pulsar(page, "Continuar");
   await pulsar(page, "Revisar solicitud");
   const texto = await page.locator("#mensaje").inputValue();
-  expect(texto).toContain(nombre);
+  expect(texto).toContain("Hola, les escribo de " + empresa + ".");
+  expect(texto).not.toContain("Hola, soy");
   expect(texto).toContain("Organización financiera");
   expect(textoWa(await page.locator("#enviar-wa").getAttribute("href"))).toBe(texto);
   expect(decodeURIComponent((await page.locator("#enviar-correo").getAttribute("href")).split("&body=")[1]).replace(/\r\n/g, "\n")).toBe(texto);
@@ -140,7 +142,7 @@ test("permite volver sin perder respuestas y editar el mensaje", async ({ page }
   await pulsar(page, "Volver");
   await expect(page.getByLabel("Organización financiera")).toBeChecked();
   for (let i = 0; i < 2; i++) await pulsar(page, "Continuar");
-  await expect(page.getByLabel("Su nombre")).toHaveValue("Ana Muñoz");
+  await expect(page.getByLabel("Número telefónico")).toHaveValue("300 123 4567");
   await pulsar(page, "Revisar solicitud");
   const m = page.locator("#mensaje");
   await expect(m).toHaveValue(/Café Andino/);
@@ -176,7 +178,6 @@ test("la analítica no recibe datos personales ni se guarda nada en el navegador
   await page.evaluate(() => window.Lion.analitica.registrar("x", { origen: "ana@empresa.com", nombre: "Ana" }));
   await page.locator('[data-necesidad="procesos"]').click();
   await pulsar(page, "Continuar");
-  await page.getByLabel("Su nombre").fill("Ana Muñoz");
   await page.getByLabel("Número telefónico").fill("3001234567");
   await page.getByLabel(/Autorizo a Lion/).check();
   await pulsar(page, "Revisar solicitud");

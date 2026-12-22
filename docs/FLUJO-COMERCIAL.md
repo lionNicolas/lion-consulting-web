@@ -12,7 +12,7 @@ Visitante → elige una necesidad o un canal → conversación → reunión → 
 
 1. Necesidad (obligatoria) y descripción libre.
 2. Empresa, tipo de organización y situación (todo opcional).
-3. Nombre, medio preferido, teléfono o correo, reunión opcional y autorización de datos.
+3. Medio preferido, teléfono o correo, reunión opcional y autorización de datos. No se pide el nombre: el mensaje saluda con el nombre de la empresa, si lo escribió.
 4. Mensaje editable. Se envía por WhatsApp o correo, o se copia. Si el visitante edita el texto y luego cambia sus respuestas, se conserva su versión y se le ofrece la nueva.
 
 Seis frases de «¿Qué necesita hoy su empresa?» abren la conversación con la necesidad ya marcada. una séptima, que nombra el Gestor de Facturas subrayado en dorado, lleva a la página del Gestor de Facturas.
