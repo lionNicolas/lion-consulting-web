@@ -179,7 +179,10 @@
       medir("necesidad_elegida", { necesidad: id });
       mostrar(id === "otra" ? 1 : 2, true); // «otra» se queda en el paso 1 para que la describa
     }
-    setTimeout(function () { $("p" + actual).focus({ preventScroll: true }); }, 0);
+    var enfocar = function () { $("p" + actual).focus({ preventScroll: true }); };
+    setTimeout(enfocar, 0);
+    // Firefox puede saltar a la sección después y quitar el foco: se devuelve al terminar el salto
+    if (a.hash && a.hash !== location.hash) window.addEventListener("hashchange", function () { if (document.activeElement === document.body) enfocar(); }, { once: true });
   });
 
   window.addEventListener("pagehide", function () { if (iniciado && !finalizado) medir("formulario_abandono", { paso: actual }); });
