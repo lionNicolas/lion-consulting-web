@@ -236,6 +236,9 @@ footer .lion svg{width:44px}
 }
 </style>
 <link rel="stylesheet" href="../assets/css/gestor-vidrio.css">
+<link rel="stylesheet" href="../assets/css/gestor-interactivo.css">
+<link rel="stylesheet" href="../assets/css/gestor-claro.css">
+<script src="../assets/js/gestor-interactivo.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -259,6 +262,7 @@ footer .lion svg{width:44px}
       <svg viewBox="14 7 138 145" aria-hidden="true"><use href="#lion-mark" fill="currentColor"/></svg>
       <b>Lion Consulting</b>
     </a>
+    <nav class="volver" aria-label="Sitio de Lion Consulting"><a href="../index.html"><span aria-hidden="true">←</span> Inicio</a><a class="solo-ancho" href="../index.html#nosotros">Nosotros</a><a class="solo-ancho" href="../index.html#contacto">Contacto</a></nav>
     <a class="btn btn-gold" href="#demo">Agenda una demo</a>
   </div>
 </header>
@@ -270,22 +274,22 @@ footer .lion svg{width:44px}
       <p class="lede rise">El Gestor de Facturas lee las facturas electrónicas de tu correo y las deja listas para World Office o SAP Business One.</p>
       <div class="ctas rise">
         <a class="btn btn-gold" href="#demo">Agenda una demo</a>
-        <a class="btn btn-line" href="#historia">Mira cómo funciona</a>
+        <a class="btn btn-line" href="#prueba">Pruébalo aquí</a>
       </div>
 
       <div class="gate rise" aria-label="Ejemplo: facturas que entran al Gestor y salen como cuentas contables">
         <div class="gate-row">
           <div class="lane in" aria-hidden="true"><div class="track num">
-            <div class="inv"><b>Proveedor Demo Uno</b><span>DEMO-001 · $2.487.100</span></div>
-            <div class="inv"><b>Proveedor Demo Dos</b><span>DEMO-002 · $1.150.000</span></div>
-            <div class="inv"><b>Proveedor Demo Tres</b><span>DEMO-003 · $356.000</span></div>
-            <div class="inv"><b>Proveedor Demo Cuatro</b><span>DEMO-004 · $4.760.000</span></div>
-            <div class="inv"><b>Proveedor Demo Cinco</b><span>DEMO-005 · $612.400</span></div>
-            <div class="inv"><b>Proveedor Demo Uno</b><span>DEMO-001 · $2.487.100</span></div>
-            <div class="inv"><b>Proveedor Demo Dos</b><span>DEMO-002 · $1.150.000</span></div>
-            <div class="inv"><b>Proveedor Demo Tres</b><span>DEMO-003 · $356.000</span></div>
-            <div class="inv"><b>Proveedor Demo Cuatro</b><span>DEMO-004 · $4.760.000</span></div>
-            <div class="inv"><b>Proveedor Demo Cinco</b><span>DEMO-005 · $612.400</span></div>
+            <div class="inv"><b>Proveedor Uno</b><span>FV-001 · $2.487.100</span></div>
+            <div class="inv"><b>Proveedor Dos</b><span>FV-002 · $1.150.000</span></div>
+            <div class="inv"><b>Proveedor Tres</b><span>FV-003 · $356.000</span></div>
+            <div class="inv"><b>Proveedor Cuatro</b><span>FV-004 · $4.760.000</span></div>
+            <div class="inv"><b>Proveedor Cinco</b><span>FV-005 · $612.400</span></div>
+            <div class="inv"><b>Proveedor Uno</b><span>FV-001 · $2.487.100</span></div>
+            <div class="inv"><b>Proveedor Dos</b><span>FV-002 · $1.150.000</span></div>
+            <div class="inv"><b>Proveedor Tres</b><span>FV-003 · $356.000</span></div>
+            <div class="inv"><b>Proveedor Cuatro</b><span>FV-004 · $4.760.000</span></div>
+            <div class="inv"><b>Proveedor Cinco</b><span>FV-005 · $612.400</span></div>
           </div></div>
           <div class="shield"><svg viewBox="14 7 138 145" role="img" aria-label="Escudo de Lion Consulting"><use href="#lion-mark" fill="currentColor"/></svg></div>
           <div class="lane out" aria-hidden="true"><div class="track num">
@@ -301,7 +305,7 @@ footer .lion svg{width:44px}
             <div class="acc"><b>523550</b><span>Fletes · Débito</span></div>
           </div></div>
         </div>
-        <p class="gate-note">Demostración. Las empresas, los NIT, las facturas y los valores son ficticios.</p>
+        <p class="gate-note">Ejemplo ilustrativo. Las empresas, los NIT, las facturas y los valores son ficticios.</p>
       </div>
     </div>
   </section>
@@ -314,17 +318,17 @@ footer .lion svg{width:44px}
         <div class="cap" data-i="1"><span class="n">2</span><h3>El Gestor lee el XML.</h3></div>
         <div class="cap" data-i="2"><span class="n">3</span><h3>El asiento queda listo.</h3></div>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-        <p class="sample">Demostración: factura y asiento ficticios.</p>
+        <p class="sample">Ejemplo: factura y asiento ficticios.</p>
       </div>
 
       <div class="stage">
         <div class="mail" id="s-mail">
-          <span class="av" aria-hidden="true">PD</span>
-          <div><b>Proveedor Demo Uno</b><span>DEMO-001.zip · Factura electrónica</span></div>
+          <span class="av" aria-hidden="true">PU</span>
+          <div><b>Proveedor Uno</b><span>FV-001.zip · Factura electrónica</span></div>
           <em>Nueva</em>
         </div>
         <div class="doc num" id="s-doc">
-          <div class="head">Factura DEMO-001 <span>NIT 000.000.000-0</span></div>
+          <div class="head">Factura FV-001 <span>NIT 000.000.000-0</span></div>
           <div class="r" data-k="0"><span>Resmas papel carta × 50</span><span>1.250.000</span></div>
           <div class="r" data-k="0"><span>Tóner impresora × 4</span><span>840.000</span></div>
           <div class="r" data-k="1"><span>IVA 19 %</span><span>397.100</span></div>
@@ -349,6 +353,50 @@ footer .lion svg{width:44px}
     <div class="wrap"><p id="frase">Tu equipo deja de digitar facturas y empieza a revisarlas.</p></div>
   </section>
 
+  <section class="prueba" id="prueba" aria-labelledby="t-prueba">
+    <div class="wrap">
+      <div class="prueba-cabeza">
+        <h2 id="t-prueba">Pruébalo aquí.</h2>
+        <p>Elige una factura, léela y mira cómo queda el registro. Si cambias una cuenta, la recuerda.</p>
+      </div>
+      <noscript><p>Esta prueba necesita JavaScript.</p></noscript>
+      <div class="mesa" id="mesa" hidden>
+        <div class="elegir" id="elegir" role="group" aria-label="Facturas de ejemplo"></div>
+        <div class="hoja num" id="hoja" aria-label="Factura de ejemplo" role="group">
+          <div class="hoja-cabeza"><b id="h-proveedor"></b><span id="h-numero"></span></div>
+          <dl id="h-lineas"></dl>
+          <i class="escaner" aria-hidden="true"></i>
+        </div>
+        <button class="btn btn-gold leer" id="leer" type="button">Leer factura</button>
+        <div class="registro num" id="registro">
+          <div class="registro-cabeza"><h3>Registro contable</h3>
+            <div class="destinos" id="destinos" role="group" aria-label="Software contable"></div>
+          </div>
+          <p class="vacio" id="vacio">Aquí aparece el registro cuando leas la factura.</p>
+          <table id="r-tabla" hidden><caption class="oculto">Registro contable de la factura de ejemplo</caption>
+            <thead><tr><th scope="col">Cuenta</th><th scope="col">Débito</th><th scope="col">Crédito</th></tr></thead><tbody id="r-filas"></tbody></table>
+          <p class="aviso" id="aviso" role="status"></p>
+        </div>
+        <p class="sample">Datos ficticios. En la práctica, las cuentas y la retención dependen de cada empresa y de cada compra.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tiempo" id="tiempo" aria-labelledby="t-tiempo">
+    <div class="wrap" >
+      <div class="tiempo-panel">
+        <div class="tiempo-datos">
+          <h2 id="t-tiempo">¿Cuánto tiempo se te va digitando?</h2>
+          <div class="control"><label for="t-facturas">Facturas al mes</label><output id="o-facturas" for="t-facturas">300</output><input type="range" id="t-facturas" min="20" max="2000" step="10" value="300"></div>
+          <div class="control"><label for="t-minutos">Minutos para digitar cada una</label><output id="o-minutos" for="t-minutos">5</output><input type="range" id="t-minutos" min="1" max="15" step="1" value="5"></div>
+        </div>
+        <div class="tiempo-total" role="status">
+          <p><b id="t-horas">25</b> horas al mes</p>
+          <p id="t-jornadas">Son 3,1 jornadas de 8 horas dedicadas a digitar.</p>
+          <a class="btn btn-dark" href="#demo">Ver el Gestor en una demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="points" aria-labelledby="t-esencial">
     <h2 class="oculto" id="t-esencial">Lo esencial</h2>
     <div class="wrap grid">

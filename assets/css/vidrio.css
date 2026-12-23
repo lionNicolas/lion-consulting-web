@@ -113,14 +113,6 @@ html{scroll-padding-top:100px}
 .opciones label,.reunion{border-color:var(--vidrio-linea)}
 .campo input,.campo select,.campo textarea{border-color:rgba(255,255,255,.24);border-radius:12px;background:rgba(8,8,7,.32)}
 
-/* Celulares y tabletas: detrás del formulario no hay grabado, máscara ni sombra interior. Safari los
-   volvía a dibujar en cada paso y tardaba el doble (medido). El grabado queda detrás de los contactos */
-@media (max-width:900px){
-  .contacto::after{inset:0 0 auto;height:640px}
-  .contacto::before{-webkit-mask-image:none;mask-image:none}
-  .conversacion{box-shadow:none;border-top-color:rgba(255,255,255,.5)}
-}
-
 /* Pie y barra del celular */
 .pie{background:rgba(8,8,7,.6);border-top:1px solid var(--vidrio-linea)}
 .barra-movil{border-width:1px 0 0;background:rgba(10,10,8,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}

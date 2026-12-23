@@ -32,8 +32,26 @@ Los dibujos se generan con `tools/generar-trazos.pl`. Los iconos y la imagen par
 - **Paneles:** cristal limpio, no esmerilado: casi sin relleno ni desenfoque, con reflejo diagonal, borde claro y brillo superior. Solo la cabecera, el menú y la barra del celular desenfocan, porque el contenido pasa por debajo y el texto debe leerse. Esquinas de 22 px; botones en píldora.
 - **Texto:** el gris sobre vidrio es `#d0cdc2`, más claro que el de base, para conservar el contraste sobre las luces.
 - **Respaldo:** sin soporte de desenfoque, o con `prefers-reduced-transparency`, los paneles son sólidos (`#1a1916`).
-- **Peso en Safari:** en celulares y tabletas no va grabado, máscara ni sombra interior detrás de los formularios. Safari los redibujaba en cada paso: medido el 22-12-2026, quitarlos bajó cuatro cambios de paso de unos 2,1 a 1,0 s.
+- **Celulares y tabletas:** `assets/css/movil.css` (y el bloque final de `gestor-vidrio.css`) conserva el cristal sin filtros, desenfoques, máscaras ni giros continuos, y usa `guilloche-liviano.svg`. Al agregar efectos, no los ponga ahí sin medir: son los que traban el desplazamiento.
 - **Gestor de Facturas:** el mismo vidrio, en `assets/css/gestor-vidrio.css`. Conserva su propia tipografía condensada y sus animaciones. Quitar la línea que lo carga en `gestor/index.html` devuelve el estilo claro.
+
+## Remodelación: tres colores por sección (22-12-2026)
+
+`assets/css/paleta.css` se carga de última y reparte blanco, negro y dorado: portada blanca con una ventana negra, Nosotros en negro, franja dorada, Necesidades y Enfoque en blanco, Transformación digital en un panel negro con tarjetas doradas, Contacto en negro con el formulario blanco y pie blanco. El botón principal es negro con letra dorada sobre blanco, y dorado sobre negro. En el Gestor, `assets/css/gestor-claro.css` hace lo mismo: base blanca, piezas negras y dorado como acento.
+
+**Revelado con `clip-path`.** Se usa donde una pieza negra aparece sobre blanco: la ventana de la portada crece hasta llenar la pantalla y se une con Nosotros; el panel digital y Contacto se abren al entrar; en el Gestor, la calculadora y Seguridad. Lo maneja el navegador con `animation-timeline`, sin JavaScript. Sin soporte, con movimiento reducido o en pantallas de menos de 600 px de alto, la ventana queda quieta. Las secciones que contienen un revelado usan `overflow:clip`: con `hidden`, la animación mediría contra la sección y no contra la pantalla.
+
+## Interacción
+
+| Dónde | Qué puede hacer el visitante |
+| --- | --- |
+| Portada | Mover el cursor inclina el escudo; al tocarlo, el grabado gira |
+| Nosotros | Abrir cada tarjeta para ver qué abarca |
+| Necesidades | Con mouse o teclado, ver el primer paso de cada frase |
+| Enfoque | Deslizar un control, o tocar un paso, para ordenar las líneas (`hebras.js`) |
+| Gestor | Leer facturas de ejemplo, cambiar cuentas y calcular el tiempo de digitación (`gestor-interactivo.js`) |
+
+La prueba del Gestor usa datos ficticios y no se conecta al producto. La calculadora solo multiplica lo que indica la persona: no promete ahorro.
 
 ## Movimiento
 

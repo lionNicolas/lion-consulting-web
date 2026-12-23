@@ -79,3 +79,11 @@ test("la frase del Gestor en «¿Qué necesita hoy su empresa?» lleva a su pág
   await page.locator(".frases").getByRole("link", { name: /facturas de mis proveedores/ }).click();
   await expect(page).toHaveURL(/\/gestor\//);
 });
+
+test("desde el Gestor se vuelve al inicio con un enlace visible", async ({ page }) => {
+  await page.goto("/gestor/");
+  const inicio = page.locator(".top").getByRole("link", { name: "Inicio", exact: true });
+  await expect(inicio).toBeInViewport({ ratio: 1 });
+  await inicio.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Su empresa merece un aliado estratégico.");
+});

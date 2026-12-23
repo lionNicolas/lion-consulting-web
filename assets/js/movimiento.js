@@ -11,6 +11,24 @@
   }, { rootMargin: "0px 0px -10%" });
   Array.prototype.forEach.call(document.querySelectorAll(".revela"), function (el) { io.observe(el); });
 
+  /* «Nosotros»: las palabras se encienden a medida que se baja */
+  var tesis = document.querySelector(".tesis"), palabras = [], pintando = false;
+  tesis.textContent.trim().split(/\s+/).forEach(function (p, i, todas) {
+    if (!i) tesis.textContent = "";
+    var s = document.createElement("span");
+    s.className = "palabra" + (i >= todas.length - 2 ? " clave" : ""); s.textContent = p;
+    if (i) tesis.appendChild(document.createTextNode(" "));
+    tesis.appendChild(s); palabras.push(s);
+  });
+  function encender() {
+    pintando = false;
+    var r = tesis.getBoundingClientRect(), alto = window.innerHeight;
+    var n = Math.round((alto * .88 - r.top) / (alto * .5) * palabras.length);
+    palabras.forEach(function (s, i) { s.classList.toggle("luz", i < n); });
+  }
+  window.addEventListener("scroll", function () { if (!pintando) { pintando = true; requestAnimationFrame(encender); } }, { passive: true });
+  encender();
+
   /* El giro se detiene cuando la portada no está a la vista */
   var grabado = document.getElementById("grabado"), portada = document.getElementById("inicio");
   new IntersectionObserver(function (es) {
@@ -44,6 +62,8 @@
       var r = grabado.getBoundingClientRect();
       grabado.style.setProperty("--lx", ((x - r.left - r.width / 2) * 0.38).toFixed(0) + "px");
       grabado.style.setProperty("--ly", ((y - r.top - r.height / 2) * 0.38).toFixed(0) + "px");
+      grabado.style.setProperty("--ry", ((x / window.innerWidth - .5) * 26).toFixed(1) + "deg");
+      grabado.style.setProperty("--rx", ((.5 - y / window.innerHeight) * 18).toFixed(1) + "deg");
     });
   }, { passive: true });
 })();

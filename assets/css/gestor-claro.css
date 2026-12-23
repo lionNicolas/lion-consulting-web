@@ -1,0 +1,105 @@
+/* Colores del Gestor, combinados con la página principal (paleta.css): base blanca, piezas negras y
+   dorado como acento. Se carga de última. Ver docs/DISENO.md */
+:root{
+  --paper:#f6f5f1;--line:#dcd8cb;--line-dark:#d3cebf;
+  --text:#141412;--muted:#4d4b44;--on-black:#5f5e57;--gold-text:#6b5312;--gold-soft:#f0e4bd;
+  --vidrio:linear-gradient(#fff,#fff);--vidrio-borde:rgba(124,100,24,.32);--vidrio-sombra:0 24px 50px -36px rgba(60,45,5,.55);--cristal:none;
+  color-scheme:light;
+}
+html{scrollbar-color:#a5822d var(--paper)}
+:focus-visible{outline-color:#7c6418}
+
+/* Barra */
+.top .wrap{background:rgba(255,255,255,.88);box-shadow:0 16px 36px -22px rgba(60,45,5,.5)}
+.top .lion,.volver a,.volver a.solo-ancho{color:var(--text)}
+.top .lion svg,footer .lion svg{color:#a5822d}
+.volver span{color:var(--gold-text)}
+@media (hover:hover){.volver a:hover{color:var(--gold-text)}}
+
+/* Botón principal: negro con letra dorada */
+.top .btn-gold,.ctas .btn-gold,.leer,form .btn-dark,.done .btn-gold{background:#0b0a08;color:#f3dfa0}
+.btn-line{border-color:#a5822d;color:var(--text)}
+.done .btn-dark{background:#fff;border-color:#a5822d;color:var(--text)}
+@media (hover:hover) and (pointer:fine){
+  .top .btn-gold:hover,.ctas .btn-gold:hover,.leer:hover,form .btn-dark:hover,.done .btn-gold:hover{background:#2a2413}
+  .btn-line:hover{border-color:var(--text);color:var(--text)}
+  .done .btn-dark:hover{background:var(--gold-soft)}
+}
+
+/* Portada: facturas blancas entran, cuentas negras salen */
+.hero{color:var(--text)}
+.hero::before,.hero::after{opacity:.75}
+.hero .lede{color:#3a372f}
+.inv,.inv b{color:var(--text)}
+.acc{border-color:transparent;background:#0b0a08}
+.acc b{color:var(--gold-hi)}
+.acc span{color:#d0cdc2}
+.gate-note,.sample{color:#5f5e57}
+
+/* Historia */
+.story,.cap{color:var(--text)}
+.cap .n{color:var(--gold-text)}
+.bar i{background:var(--gold-text)}
+.mail b,.doc .head,.doc .r,.doc .r.t,.doc .r.hl{color:var(--text)}
+.doc .r.hl{background:rgba(201,170,82,.4)}
+.mail em{background:#0b0a08;color:#f3dfa0}
+.ledger{border-color:transparent;background:#0b0a08;color:#fff}
+.ledger td{border-bottom-color:rgba(255,255,255,.14)}
+.ledger td.a{color:var(--gold-hi)}
+.ledger .chip.gold{background:rgba(201,170,82,.24);color:var(--gold-hi)}
+.live .statement .w{color:#8a877d}
+.live .statement .w.lit{color:var(--text)}
+
+/* Prueba: factura en papel, registro en negro */
+.hoja{border:1px solid var(--vidrio-borde);background:#fff;box-shadow:var(--vidrio-sombra)}
+.elegir button{color:var(--text)}
+.elegir button[aria-pressed=true]{border-color:#0b0a08;background:#0b0a08;color:#f3dfa0}
+@media (hover:hover){.elegir button:hover{border-color:var(--text)}}
+.registro{--muted:#d0cdc2;--vidrio-borde:rgba(255,255,255,.3);border-color:transparent;background:#0b0a08;color:#fff;color-scheme:dark}
+.registro :focus-visible{outline-color:var(--gold)}
+
+/* Calculadora: controles en negro, resultado en dorado */
+.tiempo-panel{background:radial-gradient(circle 28rem at 8% 0,rgba(201,170,82,.4),transparent 70%),#0b0a08;color:#fff}
+.control input{background-image:linear-gradient(90deg,var(--gold-hi) var(--v),rgba(255,255,255,.28) var(--v))}
+.control input::-webkit-slider-thumb{border-color:#0b0a08;background:var(--gold-hi);box-shadow:0 0 0 1.5px var(--gold)}
+.control input::-moz-range-thumb{border-color:#0b0a08;background:var(--gold-hi);box-shadow:0 0 0 1.5px var(--gold)}
+.control input:focus-visible{outline-color:var(--gold)}
+.tiempo-total{background:linear-gradient(135deg,#cda94b,#ecd592 48%,#c9aa52);color:#141412}
+.tiempo-total p+p{color:#2a220c}
+.tiempo-total b{color:#0b0a08}
+.tiempo-total .btn-dark{background:#0b0a08;color:#f3dfa0}
+@media (hover:hover) and (pointer:fine){.tiempo-total .btn-dark:hover{background:#2a2413}}
+
+/* Seguridad: la única sección negra completa */
+.sec{--on-black:#d0cdc2;--vidrio-borde:rgba(201,170,82,.55);overflow:hidden;border-radius:clamp(28px,4vw,52px);background:#080807;color:#fff}
+.pills span{background:none;box-shadow:none;color:#fff}
+
+/* Formulario */
+.field input,.field select{border-color:#8a867a;background:#fff;color:var(--text)}
+.field select option{background:#fff;color:var(--text)}
+.field input::placeholder{color:#6f6c62}
+.field input:focus,.field select:focus{border-color:var(--gold-text)}
+.field.err input{border-color:#a3312a}
+.field .msg,.consent-msg{color:#a3312a}
+.consent input{accent-color:var(--gold-text)}
+.consent input[aria-invalid=true]{outline-color:#a3312a}
+.done pre{background:var(--paper)}
+footer{background:var(--paper);color:var(--muted)}
+footer .lion{color:var(--text)}
+
+@media (max-width:900px),(pointer:coarse){
+  :root{--vidrio:linear-gradient(#fff,#fff);--vidrio-sombra:0 14px 30px -24px rgba(60,45,5,.5)}
+  .top .wrap{background:rgba(255,255,255,.97)}
+  .lane::after{background:linear-gradient(90deg,#f6f5f1,rgba(246,245,241,0) 22%,rgba(246,245,241,0) 78%,#f6f5f1)}
+}
+@media (prefers-reduced-transparency:reduce){.top .wrap,.inv,.mail,.doc,.point,.marks b,form{background:#fff}.acc,.ledger{background:#0b0a08}.pills span{background:none}}
+
+/* Revelado con clip-path: el panel y la sección negra se abren al bajar */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .tiempo-panel{animation:abre-panel linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    .sec{animation:abre-seccion linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  }
+}
+@keyframes abre-panel{from{clip-path:inset(50px 30% 50px 30% round 60px)}to{clip-path:inset(0 0 0 0 round clamp(26px,4vw,44px))}}
+@keyframes abre-seccion{from{clip-path:inset(60px 32% 60px 32% round 60px)}to{clip-path:inset(0 0 0 0 round clamp(28px,4vw,52px))}}
